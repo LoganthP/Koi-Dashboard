@@ -4,8 +4,6 @@
 
 <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=3200&pause=900&color=36C5E8&center=true&vCenter=true&multiline=false&width=720&lines=Your+GitHub+activity%2C+brought+to+life+as+a+koi+%F0%9F%90%9F;Languages+become+pigments.+Contributions+become+growth.;Static+GitHub+Pages+%C2%B7+no+server+%C2%B7+no+API+keys" alt="Typing SVG" /></a>
 
-<br/>
-
 
 <h3 align="center">🐟 My GitHub Koi</h3>
 
@@ -18,21 +16,6 @@
     />
   </a>
 </p>
-
-<p align="center">
-  <sub>🐟 Watch my GitHub activity come to life!</sub>
-</p>
-
-<p align="center">
-  <a href="https://loganthp.github.io/Koi-Dashboard/">
-    🌊 Open Interactive Koi Aquarium
-  </a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/LoganthP/Koi-Dashboard">
-    📘 View Repository
-  </a>
-</p>
-
 
 <p><sub>🐟 Watch my GitHub activity come to life!</sub></p>
 <p><a href="https://loganthp.github.io/Koi-Dashboard/">🌊 Open Interactive Koi Aquarium</a></p>
