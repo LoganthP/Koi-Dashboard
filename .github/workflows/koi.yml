@@ -1,4 +1,4 @@
-name: Generate koi
+name: Generate evolving koi
 
 on:
   schedule:
@@ -7,12 +7,13 @@ on:
   push:
     paths:
       - '.github/workflows/koi.yml'
+      - 'scripts/generate_evolution.py'
 
 permissions:
   contents: write
 
 concurrency:
-  group: generate-koi
+  group: evolving-koi
   cancel-in-progress: false
 
 jobs:
@@ -20,21 +21,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate animated fish
-        uses: yalongwastaken/git-koi@v1
         with:
-          login: ${{ github.repository_owner }}
-          body: asagi
-          output-dir: koi
-      - name: Commit generated koi
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image renderer
+        run: python -m pip install 'Pillow>=11,<13'
+      - name: Generate koi from authenticated GitHub public data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KOI_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_evolution.py
+      - name: Commit evolved fish and truthful metadata
         shell: bash
         run: |
-          git add koi/koi.gif
+          git add koi/koi.gif koi/evolution.json
           if git diff --cached --quiet; then
-            echo "No koi change."
+            echo 'No fish or metrics changed.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: update koi animation'
+          git commit -m 'chore: evolve koi from public GitHub activity'
           git push
