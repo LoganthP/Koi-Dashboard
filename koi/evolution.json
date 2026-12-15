@@ -1,0 +1,90 @@
+{
+  "username": "LoganthP",
+  "generatedAt": "2026-12-15T17:34:05.051057+00:00",
+  "source": "GitHub GraphQL public contribution calendars and public repository language bytes",
+  "lifetimeContributions": 1098,
+  "last365Contributions": 1040,
+  "last7Contributions": 35,
+  "growth": 0.89491,
+  "stage": 5,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "bytes": 9858885,
+      "fraction": 0.531067,
+      "color": "#3178c6"
+    },
+    {
+      "name": "Python",
+      "bytes": 4505572,
+      "fraction": 0.242701,
+      "color": "#3572A5"
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 2152506,
+      "fraction": 0.115949,
+      "color": "#f1e05a"
+    },
+    {
+      "name": "HTML",
+      "bytes": 1239469,
+      "fraction": 0.066766,
+      "color": "#e34c26"
+    },
+    {
+      "name": "CSS",
+      "bytes": 398813,
+      "fraction": 0.021483,
+      "color": "#563d7c"
+    },
+    {
+      "name": "Rust",
+      "bytes": 266871,
+      "fraction": 0.014375,
+      "color": "#dea584"
+    },
+    {
+      "name": "Jupyter Notebook",
+      "bytes": 34200,
+      "fraction": 0.001842,
+      "color": "#DA5B0B"
+    },
+    {
+      "name": "Shell",
+      "bytes": 26881,
+      "fraction": 0.001448,
+      "color": "#89e051"
+    },
+    {
+      "name": "PLpgSQL",
+      "bytes": 20178,
+      "fraction": 0.001087,
+      "color": "#9da6b8"
+    },
+    {
+      "name": "Dockerfile",
+      "bytes": 18908,
+      "fraction": 0.001019,
+      "color": "#9da6b8"
+    },
+    {
+      "name": "HCL",
+      "bytes": 15857,
+      "fraction": 0.000854,
+      "color": "#9da6b8"
+    },
+    {
+      "name": "PowerShell",
+      "bytes": 15577,
+      "fraction": 0.000839,
+      "color": "#9da6b8"
+    }
+  ],
+  "trackedLanguages": 15,
+  "dateRange": [
+    "2024-01-01",
+    "2026-12-15"
+  ],
+  "definition": "Size is logarithmically mapped from lifetime GitHub public contributions; scales are weighted by public repository language bytes; gold dorsal markers represent recent 7-day contributions. Not per-commit language attribution."
+}
