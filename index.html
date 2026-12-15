@@ -97,13 +97,14 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
 .latest-track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#328b78,#8cf2c6)}
 .latest-day strong{text-align:right;color:#a5f4dd;font-variant-numeric:tabular-nums}
 #growth-updated{font-size:12px;color:#a9c4cd}
+.palette-panel{margin-top:14px}.palette-list{display:grid;gap:10px;margin-top:12px}.palette-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(130px,2fr) 56px;align-items:center;gap:10px}.swatch{width:14px;height:14px;border-radius:4px;display:inline-block;margin-right:8px;vertical-align:middle;border:1px solid #ffffff24}.palette-name{display:flex;align-items:center;color:#d9f5ec;font-size:13px}.palette-bar{height:8px;border-radius:999px;background:#203847;overflow:hidden}.palette-bar i{display:block;height:100%;border-radius:inherit}.palette-value{text-align:right;color:#a6c9d6;font-size:12px;font-variant-numeric:tabular-nums}.swim-note{font-size:12px;color:#91a7bc;margin-top:10px}.jump-ring{position:absolute;width:14px;height:14px;border-radius:999px;border:2px solid #c8fbff80;pointer-events:none;animation:jump-ring 1s ease-out forwards;z-index:2}.bubble-burst{position:absolute;width:8px;height:8px;border-radius:50%;background:#d8fbff66;border:1px solid #f1ffff55;pointer-events:none;animation:bubble-burst 1.2s ease-out forwards;z-index:2}@keyframes bubble-burst{0%{transform:translate(0,0) scale(.8);opacity:.95}100%{transform:translate(var(--dx,0),var(--dy,-60px)) scale(1.25);opacity:0}}@keyframes jump-ring{0%{transform:scale(.4);opacity:.85}100%{transform:scale(5.2);opacity:0}}
 @media(max-width:750px){.growth-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.growth-lower{grid-template-columns:1fr}}
 @media(max-width:420px){.growth-tile{padding:11px}.latest-day{grid-template-columns:minmax(90px,1fr) minmax(40px,.8fr) 34px;gap:7px}}
 
 </style>
 </head>
-<body><nav class="sticky-nav" aria-label="Main navigation"><div class="nav-inner"><a class="brand" id="brand" href="#top">🐟 Loganth / KOI</a><div class="nav-links"><a href="#aquarium">Aquarium</a><a href="#contributions">Contributions</a><a href="#insights">Insights</a><a href="#stack">Stack</a><a id="linkedin-link" href="https://www.linkedin.com/in/loganth-p-158667280/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="back-link" id="profile-link" href="https://github.com/LoganthP">↗ GitHub profile</a></div></div></nav><main class="wrap" id="top">
-<header><div class="eyebrow">Live GitHub activity · Interactive aquarium</div><h1 id="page-title">🐟 Loganth's GitHub Koi</h1><p>Your original animated Git Koi, paired with live contribution history and a fish that grows as your GitHub contributions increase.</p></header>
+<body><nav class="sticky-nav" aria-label="Main navigation"><div class="nav-inner"><a class="brand" id="brand" href="#top">🐟 Loganth / KOI</a><div class="nav-links"><a href="#aquarium">Aquarium</a><a href="#growth-pack">Growth</a><a href="#contributions">Contributions</a><a href="#insights">Insights</a><a href="#palette-panel">Koi palette</a><a id="linkedin-link" href="https://www.linkedin.com/in/loganth-p-158667280/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="back-link" id="profile-link" href="https://github.com/LoganthP">↗ GitHub profile</a></div></div></nav><main class="wrap" id="top">
+<header><div class="eyebrow">Live GitHub activity · Interactive aquarium</div><h1 id="page-title">🐟 Loganth's GitHub Koi</h1><p>Your original animated Git Koi now swims freely around the aquarium, grows with your contributions, and highlights your latest GitHub momentum.</p></header>
 <div class="topline"><span class="eyebrow">KOI / AQUARIUM</span><span id="status" class="status" role="status">Loading public GitHub data…</span></div>
 <section class="aquarium" id="aquarium" aria-label="Interactive koi aquarium">
   <span class="bubble" style="--left:9%;--delay:-3s;--duration:13s"></span><span class="bubble" style="--left:24%;--delay:-9s;--duration:16s"></span><span class="bubble" style="--left:67%;--delay:-7s;--duration:12s"></span><span class="bubble" style="--left:85%;--delay:-5s;--duration:15s"></span>
@@ -113,8 +114,8 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
   <span class="watermark">DRAG THE FISH • EXPLORE BELOW</span>
 </section>
 <div class="controls"><button class="btn" id="follow">Enable cursor follow</button><button class="btn" id="reset">Center koi</button><button class="btn" id="refresh">Refresh activity</button></div>
-<div class="customize" aria-label="Koi appearance controls"><label for="koi-theme">Aquarium style</label><select id="koi-theme" class="select-control"><option value="classic">Classic</option><option value="arctic">Arctic</option><option value="neon">Neon</option><option value="sunset">Sunset</option></select><label for="koi-scale">Fish size <output id="scale-text">100%</output></label><input id="koi-scale" type="range" min="65" max="135" value="100" step="5"/></div><p class="tip">The original Git Koi animation and Asagi appearance are preserved. Your fish grows in display size as your lifetime contribution total increases; use the slider to adjust your viewing zoom.</p>
-<section class="growth-pack panel" aria-label="Koi growth and contribution summary">
+<div class="customize" aria-label="Koi appearance controls"><label for="koi-theme">Aquarium style</label><select id="koi-theme" class="select-control"><option value="classic">Classic</option><option value="arctic">Arctic</option><option value="neon">Neon</option><option value="sunset">Sunset</option></select><label for="koi-scale">Fish size <output id="scale-text">100%</output></label><input id="koi-scale" type="range" min="65" max="135" value="100" step="5"/></div><p class="tip">The original Git Koi animation and Asagi look are preserved. The fish now swims autonomously with random turns, gentle darting, and occasional jumping/splash moments. Your contribution totals still control the growth-based display size, and the palette panel below explains your latest language-color mix.</p>
+<section id="growth-pack" class="growth-pack panel" aria-label="Koi growth and contribution summary">
  <div class="section-head" style="margin:0 0 12px"><h2>Your koi growth & contribution pulse</h2><span id="growth-updated" role="status">Loading latest contribution data…</span></div>
  <div class="growth-grid">
   <div class="growth-tile"><span>Lifetime contributions</span><strong id="growth-count">—</strong><small>All years returned by the public contribution calendar</small></div>
@@ -137,13 +138,11 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
  <div id="contrib-history" class="contrib-scroll" tabindex="0" aria-label="Scrollable contribution calendars for recent years"></div>
  <div class="contrib-legend">Less <i></i><i></i><i></i><i></i><i></i> More</div>
 </section>
-<div class="layout" style="margin-top:14px"><section id="events" class="panel"><h2>Event type distribution</h2><p class="desc">Pushes, pull requests, issues, reviews and other public actions.</p><div id="types" class="loading">Loading event breakdown…</div></section><section id="languages-section" class="panel"><h2>Repository languages</h2><p class="desc">Distribution by primary language of your public, non-fork repositories.</p><div id="languages" class="loading">Loading repositories…</div></section></div>
-<section class="panel" style="margin-top:14px"><h2>Recent public activity</h2><div id="recent" class="loading">Loading public events…</div></section>
-
+<div class="layout" style="margin-top:14px"><section id="events" class="panel"><h2>Event type distribution</h2><p class="desc">Pushes, pull requests, issues, reviews and other public actions.</p><div id="types" class="loading">Loading event breakdown…</div></section><section id="languages-section" class="panel"><h2>Repository languages & koi palette</h2><p class="desc">The original fish artwork stays classic, but this legend explains the language color mix reflected in the aquarium glow and palette guide.</p><div id="languages" class="loading">Loading repositories…</div></section></div>
+<section id="palette-panel" class="panel palette-panel"><div class="section-head" style="margin:0 0 8px"><h2>Koi color distribution legend</h2><span class="sub">Based on your public repository language mix</span></div><div id="koi-palette" class="loading">Loading palette…</div><p class="swim-note">The original Git Koi GIF is preserved exactly. To keep the first-version look, the fish itself is not repainted; instead, the legend and aquarium glow show how your contribution ecosystem is distributed across languages.</p></section>
 <section id="insights" class="panel" style="margin-top:16px"><div class="section-head" style="margin:0 0 5px"><h2>Productivity & workflow insights</h2><span class="sub">Public event timestamps · displayed in your browser's timezone</span></div><p class="desc">These charts count public GitHub events, not hours spent coding or individual commits. Limited to the latest 100 public events returned by the API.</p><div class="two-plots"><div><h3>Activity by day of week</h3><div id="weekday-chart" class="loading">Loading events…</div></div><div><h3>Activity by time of day</h3><div id="hour-chart" class="hour-grid" aria-label="Public events grouped into two-hour intervals">Loading events…</div></div></div></section>
-<section id="stack"><div class="section-head"><h2>Tech stack & ecosystem</h2><span class="sub">Curated skill categories, not automatically verified proficiency</span></div><div class="wide-grid"><div class="stack-card"><h3>Languages</h3><div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">HTML / CSS</span></div></div><div class="stack-card"><h3>Frameworks & AI</h3><div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">FastAPI</span><span class="chip">Express</span><span class="chip">Tailwind CSS</span><span class="chip">LangChain</span><span class="chip">LangGraph</span></div></div><div class="stack-card"><h3>Data & retrieval</h3><div class="chips"><span class="chip">SQLite</span><span class="chip">JSON data</span><span class="chip">Vector search</span><span class="chip">RAG</span></div></div><div class="stack-card"><h3>DevOps & security</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">Docker</span><span class="chip">Kali Linux</span></div></div></div></section>
 
-<p class="tip">The original Git Koi animation is generated daily by the upstream Git Koi action. Contribution totals, the growth-sized display, and the calendar are fetched separately; contribution totals are not the same as public event counts.</p>
+<p class="tip">The original Git Koi animation is generated daily by the upstream Git Koi action. The fish keeps its first-version look, swims autonomously inside the aquarium, and grows in on-screen size from contribution totals. Contribution totals are separate from public event counts.</p>
 <footer>Built for <a id="footer-profile" href="https://github.com/LoganthP" target="_blank" rel="noopener noreferrer">@LoganthP</a> · No tokens embedded · No private activity displayed</footer>
 </main><script src="./config.js"></script><script>
 (()=>{'use strict';
@@ -165,17 +164,30 @@ if(CONFIG.linkedin){linkedin.href=CONFIG.linkedin;}else{linkedin.remove();}
 const aqua=$('aquarium'),fish=$('koi');
 let contributionBaseSize=230;
 let renderSize=()=>{};
-fish.addEventListener('error',()=>{fish.style.display='none';$('koi-missing').hidden=false;});
-fish.addEventListener('load',()=>{fish.style.display='block';$('koi-missing').hidden=true;});
-fish.src='./koi/koi.gif?v='+Date.now();
 let dragging=false,following=false,dx=0,dy=0;
-const move=(clientX,clientY,ox=fish.offsetWidth/2,oy=fish.offsetHeight/2)=>{const a=aqua.getBoundingClientRect();const x=Math.max(0,Math.min(clientX-a.left-ox,a.width-fish.offsetWidth));const y=Math.max(0,Math.min(clientY-a.top-oy,a.height-fish.offsetHeight));fish.style.transform='none';fish.style.left=x+'px';fish.style.top=y+'px'};
-fish.addEventListener('pointerdown',e=>{e.preventDefault();dragging=true;following=false;$('follow').classList.remove('active');$('follow').textContent='Enable cursor follow';const r=fish.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;fish.classList.add('dragging');fish.setPointerCapture(e.pointerId)});
+let fishX=0,fishY=0,fishVX=64,fishVY=-10,fishFacing=1,lastTick=0,nextCourse=0,nextJump=0,jumpStart=0,jumpDuration=0,jumpPower=0;
+function clamp(num,min,max){return Math.max(min,Math.min(num,max))}
+function fishBounds(){return {w:fish.offsetWidth||230,h:fish.offsetHeight||230}}
+function ensureInside(){const {w,h}=fishBounds();fishX=clamp(fishX,0,Math.max(0,aqua.clientWidth-w));fishY=clamp(fishY,0,Math.max(0,aqua.clientHeight-h));}
+function setFishVisual(angle=0,offsetY=0){fish.style.left='0px';fish.style.top='0px';fish.style.transform=`translate(${fishX}px,${fishY+offsetY}px) scaleX(${fishFacing}) rotate(${angle}deg)`;}
+function centerFish(){const {w,h}=fishBounds();fishX=(aqua.clientWidth-w)/2;fishY=(aqua.clientHeight-h)/2;ensureInside();setFishVisual();}
+function move(clientX,clientY,ox=fishBounds().w/2,oy=fishBounds().h/2){const a=aqua.getBoundingClientRect();fishX=clientX-a.left-ox;fishY=clientY-a.top-oy;ensureInside();setFishVisual();}
+function makeSplash(x,y,count=7){const ring=document.createElement('span');ring.className='jump-ring';ring.style.left=(x-7)+'px';ring.style.top=(y-7)+'px';aqua.append(ring);ring.addEventListener('animationend',()=>ring.remove());for(let i=0;i<count;i++){const b=document.createElement('span');b.className='bubble-burst';b.style.left=(x-4)+'px';b.style.top=(y-4)+'px';b.style.setProperty('--dx',`${(Math.random()*48-24).toFixed(0)}px`);b.style.setProperty('--dy',`${(-20-Math.random()*65).toFixed(0)}px`);aqua.append(b);b.addEventListener('animationend',()=>b.remove());}}
+function chooseCourse(forceReverse=false){const speed=45+Math.random()*70;const dir=forceReverse?fishFacing*-1:(Math.random()<0.3?fishFacing*-1:(Math.random()<0.5?-1:1));const angle=(Math.random()*1.35)-0.675;fishVX=Math.cos(angle)*speed*dir;fishVY=Math.sin(angle)*speed*0.75;fishFacing=fishVX>=0?1:-1;nextCourse=performance.now()+2200+Math.random()*3400;}
+function startJump(){if(dragging||following)return;const {w,h}=fishBounds();if(aqua.clientHeight<h+30)return;jumpStart=performance.now();jumpDuration=900+Math.random()*450;jumpPower=Math.min(82,Math.max(42,aqua.clientHeight*0.18));makeSplash(fishX+w*0.45,fishY+h*0.82,6);nextJump=jumpStart+12000+Math.random()*11000;}
+function autoSwim(ts){if(!lastTick)lastTick=ts;const dt=Math.min(0.04,(ts-lastTick)/1000);lastTick=ts;if(!dragging&&!following){if(ts>nextCourse)chooseCourse();if(ts>nextJump && !jumpStart)startJump();fishX+=fishVX*dt;fishY+=fishVY*dt;const {w,h}=fishBounds();const maxX=Math.max(0,aqua.clientWidth-w),maxY=Math.max(0,aqua.clientHeight-h);if(fishX<=0){fishX=0;fishVX=Math.abs(fishVX);fishFacing=1;nextCourse=ts+900+Math.random()*1200;}if(fishX>=maxX){fishX=maxX;fishVX=-Math.abs(fishVX);fishFacing=-1;nextCourse=ts+900+Math.random()*1200;}if(fishY<=10){fishY=10;fishVY=Math.abs(fishVY)*0.75;}if(fishY>=maxY-6){fishY=maxY-6;fishVY=-Math.abs(fishVY)*0.72;}let jumpOffset=0,tilt=clamp(fishVY*0.18,-12,12),bob=Math.sin(ts/330)*3;if(jumpStart){const p=(ts-jumpStart)/jumpDuration;if(p>=1){jumpStart=0;makeSplash(fishX+w*0.55,Math.min(aqua.clientHeight-20,fishY+h*0.7),8);chooseCourse(true);}else{jumpOffset=-Math.sin(p*Math.PI)*jumpPower;tilt+=Math.sin(p*Math.PI)*8;}}setFishVisual(tilt,bob+jumpOffset);}requestAnimationFrame(autoSwim);}
+fish.addEventListener('error',()=>{fish.style.display='none';$('koi-missing').hidden=false;});
+fish.addEventListener('load',()=>{fish.style.display='block';$('koi-missing').hidden=true;centerFish();});
+fish.src='./koi/koi.gif?v='+Date.now();
+fish.addEventListener('pointerdown',e=>{e.preventDefault();dragging=true;following=false;jumpStart=0;$('follow').classList.remove('active');$('follow').textContent='Enable cursor follow';const rect=fish.getBoundingClientRect();dx=e.clientX-rect.left;dy=e.clientY-rect.top;fish.classList.add('dragging');fish.setPointerCapture(e.pointerId)});
 fish.addEventListener('pointermove',e=>{if(dragging)move(e.clientX,e.clientY,dx,dy)});
-const stop=()=>{dragging=false;fish.classList.remove('dragging')};fish.addEventListener('pointerup',stop);fish.addEventListener('pointercancel',stop);fish.addEventListener('lostpointercapture',stop);
-aqua.addEventListener('pointermove',e=>{if(following&&!dragging)move(e.clientX,e.clientY)});
-$('follow').addEventListener('click',()=>{following=!following;$('follow').classList.toggle('active',following);$('follow').textContent=following?'Disable cursor follow':'Enable cursor follow'});
-$('reset').addEventListener('click',()=>{following=false;$('follow').classList.remove('active');$('follow').textContent='Enable cursor follow';fish.style.left='50%';fish.style.top='50%';fish.style.transform='translate(-50%,-50%)'});
+const stop=()=>{dragging=false;fish.classList.remove('dragging');};
+fish.addEventListener('pointerup',stop);fish.addEventListener('pointercancel',stop);fish.addEventListener('lostpointercapture',stop);
+aqua.addEventListener('pointermove',e=>{if(following&&!dragging){move(e.clientX,e.clientY);fishFacing=(e.movementX||0)>=0?1:-1;}});
+$('follow').addEventListener('click',()=>{following=!following;jumpStart=0;$('follow').classList.toggle('active',following);$('follow').textContent=following?'Disable cursor follow':'Enable cursor follow'});
+$('reset').addEventListener('click',()=>{following=false;$('follow').classList.remove('active');$('follow').textContent='Enable cursor follow';centerFish();chooseCourse();});
+window.addEventListener('resize',()=>{ensureInside();setFishVisual();});
+chooseCourse();nextJump=performance.now()+9000;requestAnimationFrame(autoSwim);
 const today=new Date();today.setHours(0,0,0,0);const iso=d=>{let y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`};const dateKey=stamp=>iso(new Date(stamp));
 // GitHub-style daily contribution chart from publicly visible profile data.
 function dUTC(key){return new Date(key+'T12:00:00Z')}
@@ -269,6 +281,8 @@ async function loadContributions(){
   }
 }
 
+
+const LANGUAGE_COLORS={TypeScript:'#3178c6',JavaScript:'#f1e05a',Python:'#3572A5',HTML:'#e34c26',CSS:'#563d7c',Java:'#b07219',C:'#555555','C++':'#f34b7d','C#':'#178600',Go:'#00ADD8',Rust:'#dea584',Kotlin:'#A97BFF',Swift:'#F05138',PHP:'#4F5D95',Ruby:'#701516',Shell:'#89e051',Jupyter:'#DA5B0B',Dart:'#00B4AB',Vue:'#41b883',Svelte:'#ff3e00',Astro:'#ff5d01',SCSS:'#c6538c',Unknown:'#7aa8c7'};
 function showBars(container,entries){container.replaceChildren();if(!entries.length){container.textContent='No public data returned.';return}const max=Math.max(...entries.map(x=>x[1]),1);for(const [name,n] of entries){const row=document.createElement('div');row.className='barrow';const label=document.createElement('span');label.textContent=name;const track=document.createElement('div');track.className='track';const bar=document.createElement('div');bar.className='fill';bar.style.width=Math.max(3,100*n/max)+'%';track.append(bar);const count=document.createElement('strong');count.textContent=n;row.append(label,track,count);container.append(row)}}
 const eventNames={PushEvent:'Push',PullRequestEvent:'Pull request',IssuesEvent:'Issue',IssueCommentEvent:'Issue comment',PullRequestReviewEvent:'PR review',CreateEvent:'Create',DeleteEvent:'Delete',WatchEvent:'Star',ForkEvent:'Fork',ReleaseEvent:'Release'};
 async function api(url) {
@@ -314,7 +328,7 @@ function setupCustomization(){
   sunset:'radial-gradient(ellipse at 45% 40%,#67445b,#3b284f 53%,#131727)'
  };
  theme.addEventListener('change',()=>aqua.style.background=styles[theme.value]);
- scale.addEventListener('input',renderSize);window.addEventListener('resize',renderSize);renderSize();
+ scale.addEventListener('input',()=>{renderSize();ensureInside();setFishVisual();});window.addEventListener('resize',()=>{renderSize();ensureInside();setFishVisual();});renderSize();ensureInside();setFishVisual();
 }
 
 
@@ -350,45 +364,12 @@ async function loadEvents() {
   showBars($('types'), [...types].sort((a, b) => b[1] - a[1]));
   renderProductivity(unique);
 
-  const list = $('recent');
-  list.replaceChildren();
-  if (!unique.length) {
-    list.textContent = 'No public events in the latest response.';
-    return;
-  }
-
-  const symbols = {PushEvent:'⬆️', PullRequestEvent:'🔀', IssuesEvent:'📋',
-    IssueCommentEvent:'💬', PullRequestReviewEvent:'✅', WatchEvent:'⭐',
-    CreateEvent:'✨', ForkEvent:'🍴', ReleaseEvent:'🚀'};
-  for (const event of unique.slice(0, 12)) {
-    const row = document.createElement('div');
-    row.className = 'event';
-    const symbol = document.createElement('span');
-    symbol.textContent = symbols[event.type] || '🔹';
-
-    const detail = document.createElement('div');
-    const kind = document.createElement('div');
-    kind.textContent = (eventNames[event.type] || event.type) +
-      (event.type === 'PullRequestEvent' && event.payload?.action ?
-        ' · ' + event.payload.action : '');
-    const link = document.createElement('a');
-    const repoName = typeof event.repo.name === 'string' ? event.repo.name : '';
-    link.href = 'https://github.com/' + repoName.split('/').map(encodeURIComponent).join('/');
-    link.textContent = repoName;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    const time = document.createElement('small');
-    time.textContent = new Date(event.created_at).toLocaleString();
-    detail.append(kind, link, time);
-    row.append(symbol, detail);
-    list.append(row);
-  }
-  const notice = document.createElement('p');
-  notice.className = 'desc';
-  notice.textContent = 'Recent events from GitHub’s public API (up to 100 latest events; not an exhaustive 30-day contribution count).';
-  list.append(notice);
+  // Recent public activity list intentionally removed per customization request.
 }
-async function loadLanguages(){const all=[];for(let p=1;p<=3;p++){const repos=await api(`https://api.github.com/users/${USER}/repos?per_page=100&page=${p}&type=owner&sort=updated`);all.push(...repos);if(repos.length<100)break}const counts={};for(const r of all){if(r.fork||r.archived||!r.language)continue;counts[r.language]=(counts[r.language]||0)+1}const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);showBars($('languages'),entries);const total=Object.values(counts).reduce((a,b)=>a+b,0);const note=document.createElement('p');note.className='desc';note.textContent=`${total} public, non-fork, non-archived repositories with a detected primary language.`;$('languages').append(note)}
+async function loadLanguages(){const all=[];for(let p=1;p<=3;p++){const repos=await api(`https://api.github.com/users/${USER}/repos?per_page=100&page=${p}&type=owner&sort=updated`);all.push(...repos);if(repos.length<100)break}const counts={};for(const r of all){if(r.fork||r.archived||!r.language)continue;counts[r.language]=(counts[r.language]||0)+1}const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);showBars($('languages'),entries);const total=Object.values(counts).reduce((a,b)=>a+b,0);const note=document.createElement('p');note.className='desc';note.textContent=`${total} public, non-fork, non-archived repositories with a detected primary language.`;$('languages').append(note);
+ const palette=$('koi-palette');palette.replaceChildren();if(!entries.length){palette.textContent='No repository language data available yet.';return;}
+ const wrap=document.createElement('div');wrap.className='palette-list';const topTotal=entries.reduce((sum,[,n])=>sum+n,0)||1;entries.slice(0,6).forEach(([name,count])=>{const row=document.createElement('div');row.className='palette-row';const label=document.createElement('div');label.className='palette-name';const swatch=document.createElement('span');swatch.className='swatch';const color=LANGUAGE_COLORS[name]||LANGUAGE_COLORS.Unknown;swatch.style.background=color;label.append(swatch,document.createTextNode(name));const barWrap=document.createElement('div');barWrap.className='palette-bar';const bar=document.createElement('i');bar.style.width=(count/topTotal*100).toFixed(1)+'%';bar.style.background=color;barWrap.append(bar);const value=document.createElement('div');value.className='palette-value';value.textContent=`${count} · ${Math.round(count/topTotal*100)}%`;row.append(label,barWrap,value);wrap.append(row);});palette.append(wrap);
+ const dominant=entries[0][0];const dominantColor=LANGUAGE_COLORS[dominant]||LANGUAGE_COLORS.Unknown;fish.style.filter=`drop-shadow(0 12px 14px #0007) drop-shadow(0 0 18px ${dominantColor}88)`;$('koi-stage-badge').textContent=$('koi-stage-badge').textContent.split(' · ')[0]+' · '+dominant+' DOMINANT';}
 async function refresh() {
   $('status').textContent = 'Updating public data…';
   const results = await Promise.allSettled([loadEvents(), loadLanguages()]);
@@ -396,13 +377,12 @@ async function refresh() {
     for (const id of ['total','pushes','prs','days']) $(id).textContent = '—';
     const error = results[0].reason?.message || 'Unknown events error';
     $('types').textContent = error;
-    $('recent').textContent = error;
     $('weekday-chart').textContent=error;
     $('hour-chart').textContent=error;
     console.error('Event loading failed:', results[0].reason);
   }
   if (results[1].status === 'rejected') {
-    $('languages').textContent = results[1].reason?.message || 'Could not load repositories';
+    $('languages').textContent = results[1].reason?.message || 'Could not load repositories'; const palette=$('koi-palette'); if(palette) palette.textContent='Could not load palette data.';
     console.error('Repository loading failed:', results[1].reason);
   }
   $('status').textContent = results.every(x => x.status === 'fulfilled')
