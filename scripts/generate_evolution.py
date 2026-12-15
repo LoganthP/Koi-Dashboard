@@ -51,7 +51,7 @@ QUERY='''query ($login:String!, $from:DateTime!, $to:DateTime!) {
 REPOS='''query ($login:String!, $after:String) {
  user(login:$login) { repositories(first:50, after:$after, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false) {
  pageInfo {hasNextPage endCursor} nodes {isArchived languages(first:12, orderBy:{field:SIZE,direction:DESC}) {
- edges {size node {name color}} } } } } } }'''
+ edges {size node {name color}} } } } } }'''
 
 def get_github_stats():
     now=dt.datetime.now(dt.timezone.utc)
