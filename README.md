@@ -30,12 +30,6 @@
 ![No Build](https://img.shields.io/badge/npm_install-not_needed-2EA44F?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
-![Stars](https://img.shields.io/github/stars/LoganthP/Koi-Dashboard?style=social)
-![Forks](https://img.shields.io/github/forks/LoganthP/Koi-Dashboard?style=social)
-![Last commit](https://img.shields.io/github/last-commit/LoganthP/Koi-Dashboard?style=flat-square&color=36C5E8)
-![Koi workflow](https://img.shields.io/github/actions/workflow/status/LoganthP/Koi-Dashboard/koi.yml?style=flat-square&label=generate%20koi)
-![Pages workflow](https://img.shields.io/github/actions/workflow/status/LoganthP/Koi-Dashboard/pages.yml?style=flat-square&label=pages%20deploy)
-
 </div>
 
 <img src="assets/divider.svg" width="100%" alt="" />
