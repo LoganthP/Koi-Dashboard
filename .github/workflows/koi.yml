@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - '.github/workflows/koi.yml'
+      - 'scripts/prepare-dashboard-koi.py'
 
 permissions:
   contents: write
@@ -28,10 +29,14 @@ jobs:
           login: ${{ github.repository_owner }}
           body: asagi
           output-dir: koi
+      - name: Prepare centered aquarium animation
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python scripts/prepare-dashboard-koi.py --snapshot "$RUNNER_TEMP/koi-snapshot.json"
       - name: Commit generated koi
         shell: bash
         run: |
-          git add koi/koi.gif
+          git add koi/koi.gif koi/koi-dashboard.gif koi/koi-data.json
           if git diff --cached --quiet; then
             echo 'No koi image change.'
             exit 0

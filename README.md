@@ -4,7 +4,7 @@
 
 **An open-source interactive GitHub portfolio aquarium**
 
-Original animated Git Koi · autonomous swimming aquarium · contribution-driven fish size · latest contribution pulse
+Original animated Git Koi · autonomous swimming aquarium · language-driven pigments · contribution-driven growth
 
 [Live dashboard](https://loganthp.github.io/Koi-Dashboard/) · [Setup guide](docs/SETUP.md) · [Original Git Koi generator](https://github.com/yalongwastaken/git-koi)
 
@@ -21,7 +21,7 @@ Original animated Git Koi · autonomous swimming aquarium · contribution-driven
 
 GitHub Koi Dashboard is a customizable static GitHub Pages app that pairs the original animated **Asagi** fish from Anthony Yalong's [Git Koi](https://github.com/yalongwastaken/git-koi) project with public GitHub activity. Drag the fish, enable cursor following, let it swim freely in random directions, enjoy occasional jumping/splash moments, adjust aquarium themes, and explore your contribution history.
 
-The original Git Koi artwork and animation are preserved. The dashboard does **not** redraw, recolor, or replace the fish. Instead, the fish's displayed size grows smoothly according to the lifetime contribution total returned by the public contribution calendar. A contribution panel shows lifetime, rolling 365-day, 30-day and 7-day totals, current streak, best day, and the latest active contribution days.
+The upstream Git Koi renderer uses GitHub language colors to choose the koi's pigments, contribution totals to shape and grow its body, streaks for its markings, and recent activity to choose its swimming behavior. The dashboard adds autonomous aquarium movement, a five-pigment legend that follows the upstream Asagi palette, and a live growth meter. A contribution panel shows lifetime, rolling 365-day, 30-day and 7-day totals, current streak, best day, and the latest active contribution days.
 
 ## Features
 
@@ -33,7 +33,8 @@ The original Git Koi artwork and animation are preserved. The dashboard does **n
 - 🔥 Current contribution streak, best day, and latest active contribution days
 - 🟩 Full-year contribution calendar with scrollable history and GitHub-like intensity
 - 📈 Public event totals, event breakdown, and productivity insights
-- 🎨 Koi color distribution legend based on public repository language mix
+- 🎨 Five equally spaced Asagi pigment keys, with GitHub language-color mapping, repository shares, and a fish-hover legend
+- 📏 Visible growth meter and display sizing based on the upstream Git Koi contribution growth curve
 - 💻 Repository primary-language breakdown
 - 🕒 Event time-of-day and weekday distributions (not actual coding hours)
 - 🔄 Daily koi GIF regeneration through GitHub Actions
@@ -45,7 +46,7 @@ The original Git Koi artwork and animation are preserved. The dashboard does **n
 1. Use a **public** GitHub repository (recommended name: `Koi-Dashboard`).
 2. Update the public values in [`config.js`](config.js) for your GitHub account.
 3. Update any text content in `index.html` if you want different headings or notes.
-4. Open **Actions → Generate koi → Run workflow** to create or refresh `koi/koi.gif`.
+4. Open **Actions → Generate koi → Run workflow** to create or refresh `koi/koi.gif`, the centered `koi/koi-dashboard.gif`, and the matching `koi/koi-data.json` snapshot used by the aquarium.
 5. In **Settings → Pages**, choose **GitHub Actions** as the publishing source.
 6. Open `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/` once deployment succeeds.
 
@@ -59,7 +60,8 @@ See the [complete setup and troubleshooting guide](docs/SETUP.md).
 │   ├── koi.yml               # Generate the original koi GIF daily
 │   └── pages.yml             # Publish the static site on GitHub Pages
 ├── docs/SETUP.md             # Deployment and customization
-├── koi/                      # Generated koi.gif lands here
+├── koi/                      # Original GIF, centered dashboard GIF, sanitized koi-data.json
+├── scripts/prepare-dashboard-koi.py # Centers the upstream GIF for aquarium motion
 ├── config.js                 # Public profile configuration
 ├── index.html                # Interactive aquarium, contribution data and charts
 ├── README.md
@@ -77,7 +79,7 @@ No npm installation is necessary. Run a static web server:
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/`. The fish appears after the **Generate koi** workflow has run and created `koi/koi.gif`.
+Then visit `http://localhost:8000/`. The aquarium uses `koi/koi-dashboard.gif`; the **Generate koi** workflow creates it from the original `koi/koi.gif` and writes the matching sanitized `koi/koi-data.json` snapshot. Until the first workflow run completes, the dashboard uses a public-repository fallback for its colour key.
 
 ## Embed in GitHub profile README
 
@@ -95,9 +97,10 @@ Interactive dragging, autonomous swimming, and dashboard statistics are availabl
 
 | Area | Source | Important note |
 | --- | --- | --- |
-| Koi animation | [Git Koi Action](https://github.com/yalongwastaken/git-koi) | Original Asagi animation; regenerated daily; GIF may be cached |
+| Koi animation | [Git Koi Action](https://github.com/yalongwastaken/git-koi) | Language colors determine pigments, contributions determine growth, streaks add markings, and recent activity informs the swim |
 | Contributions | [Public contributions API](https://github.com/jogruber/github-contributions-api) | Third-party service; may be delayed, cached, or unavailable |
 | Events & insights | [GitHub Events REST API](https://docs.github.com/en/rest/activity/events) | Public events only, up to 100 latest fetched by the UI; not complete contribution totals |
+| Koi pigment legend | [GitHub Linguist language colors](https://github.com/ozh/github-colors) and public repository metadata | Language colors are grouped into the upstream koi pigments; percentages are repository shares, not pixel counts |
 | Languages | [GitHub repositories REST API](https://docs.github.com/en/rest/repos/repos) | Count of non-fork repositories by primary language, not code volume |
 
 The contribution summary and calendar use the same public contribution feed. The event metrics are separate: GitHub contributions can include activity that is not represented in the public events endpoint. No GitHub access token is embedded in the browser. API rate limits and third-party service availability apply.
