@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="Commit, Generate koi, Prepare GIF, Deploy Pages, Aquarium">
+  <style>
+    .box{fill:#0d2c40;stroke:#36c5e8;stroke-width:2}
+    .t{font:700 17px 'Segoe UI',Inter,Arial,sans-serif;fill:#e8f8ff;text-anchor:middle}
+    .s{font:13px 'Segoe UI',Inter,Arial,sans-serif;fill:#8fc4d8;text-anchor:middle}
+    .pulse{animation:p 5s infinite}
+    .d1{animation-delay:0s}.d2{animation-delay:1s}.d3{animation-delay:2s}.d4{animation-delay:3s}.d5{animation-delay:4s}
+    @keyframes p{0%,100%{stroke:#36c5e8;fill:#0d2c40}10%{stroke:#ff8a4c;fill:#3a2418}25%{stroke:#36c5e8;fill:#0d2c40}}
+  </style>
+  <rect width="1200" height="150" rx="18" fill="#071d2d"/>
+  <g>
+    <rect class="box pulse d1" x="30" y="35" width="190" height="80" rx="14"/>
+    <text class="t" x="125" y="70">🧑‍💻 You commit</text><text class="s" x="125" y="94">public contributions</text>
+    <rect class="box pulse d2" x="262" y="35" width="190" height="80" rx="14"/>
+    <text class="t" x="357" y="70">🐟 Generate koi</text><text class="s" x="357" y="94">git-koi · 00:20 UTC</text>
+    <rect class="box pulse d3" x="494" y="35" width="190" height="80" rx="14"/>
+    <text class="t" x="589" y="70">🎞️ Prepare GIF</text><text class="s" x="589" y="94">Pillow · center + JSON</text>
+    <rect class="box pulse d4" x="726" y="35" width="190" height="80" rx="14"/>
+    <text class="t" x="821" y="70">🚀 Deploy Pages</text><text class="s" x="821" y="94">workflow_run</text>
+    <rect class="box pulse d5" x="958" y="35" width="210" height="80" rx="14"/>
+    <text class="t" x="1063" y="70">🌊 Aquarium live</text><text class="s" x="1063" y="94">*.github.io/Koi-Dashboard</text>
+  </g>
+  <g fill="none" stroke="#36c5e8" stroke-width="2.5" stroke-dasharray="6 6">
+    <path d="M222 75 H258"><animate attributeName="stroke-dashoffset" values="12;0" dur="0.6s" repeatCount="indefinite"/></path>
+    <path d="M454 75 H490"><animate attributeName="stroke-dashoffset" values="12;0" dur="0.6s" repeatCount="indefinite"/></path>
+    <path d="M686 75 H722"><animate attributeName="stroke-dashoffset" values="12;0" dur="0.6s" repeatCount="indefinite"/></path>
+    <path d="M918 75 H954"><animate attributeName="stroke-dashoffset" values="12;0" dur="0.6s" repeatCount="indefinite"/></path>
+  </g>
+</svg>
