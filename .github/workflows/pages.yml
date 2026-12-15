@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Generate evolving koi"]
+    workflows: ["Generate koi"]
     types: [completed]
 
 permissions:

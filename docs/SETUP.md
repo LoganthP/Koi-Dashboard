@@ -20,9 +20,9 @@ The tech-stack badges are intentionally curated HTML in `index.html`; edit their
 
 ## 3. Generate koi
 
-Open **Actions → Generate koi → Run workflow**. The action writes `koi/koi.gif`, then commits it. If pushing fails, check repository Actions permissions and any branch protection rules.
+Open **Actions → Generate koi → Run workflow**. The original Git Koi action generates the Asagi GIF at `koi/koi.gif`, then the workflow commits it. If pushing fails, check repository Actions permissions and any branch protection rules.
 
-The `schedule` requests a daily run at **00:20 UTC**; GitHub may delay or skip it. The workflow runs by default from the default branch. Scheduled workflows can be disabled after long repository inactivity.
+The `schedule` requests a daily regeneration at **00:20 UTC**; GitHub may delay or skip it. The workflow runs by default from the default branch. Scheduled workflows can be disabled after long repository inactivity.
 
 ## 4. Deploy
 
@@ -49,9 +49,15 @@ GitHub READMEs cannot run JavaScript. The drag controls and charts work on GitHu
 
 ## 6. Troubleshooting
 
-- **Fish missing:** workflow has not generated `koi/koi.gif`, or the branch did not receive the generated commit.
+- **Fish missing:** the Generate koi workflow has not generated `koi/koi.gif`, or the branch did not receive the generated commit. Run the workflow manually once.
 - **Pages 404:** Pages source must be GitHub Actions and the deployment workflow must succeed. Verify repository name and case-sensitive URL path.
 - **Events empty:** public Events API is limited to recent public history and may be rate-limited; use the refresh button or inspect browser Developer Tools → Network. Missing events are not equivalent to zero GitHub contributions.
 - **Calendar unavailable:** third-party contribution service may be down or cached; the aquarium still works.
-- **Different fish than profile:** action defaults to the repository owner; match the `login` parameter to `config.js` username when needed.
+- **Different GitHub account:** the koi workflow defaults to the repository owner. Keep the repository owner and `config.js` username aligned, or update the workflow `login` value.
 - **Forks:** GitHub Actions may be disabled initially on a fork; manually enable in Actions settings.
+
+## Contribution-driven fish size
+
+The dashboard keeps the original Git Koi GIF unchanged. On page load, it fetches the public contribution calendar and maps the lifetime contribution total to a smoothly increasing display size. The contribution pack shows rolling 365-day, 30-day and 7-day totals, a current streak, the best contribution day, and the seven most recent active days. The size slider changes viewing zoom only; it does not modify the GIF.
+
+If the contribution provider is unavailable, the original fish still loads at its default size and the summary reports that live contribution data could not be loaded.
