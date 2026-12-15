@@ -6,9 +6,33 @@
 
 <br/>
 
-<a href="https://loganthp.github.io/Koi-Dashboard/">
-  <img src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/main/koi/koi.gif" width="240" alt="Loganth's animated GitHub Koi" />
-</a>
+
+<h3 align="center">🐟 My GitHub Koi</h3>
+
+<p align="center">
+  <a href="https://loganthp.github.io/Koi-Dashboard/">
+    <img
+      src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/main/koi/koi.gif"
+      width="320"
+      alt="Loganth's Animated GitHub Koi"
+    />
+  </a>
+</p>
+
+<p align="center">
+  <sub>🐟 Watch my GitHub activity come to life!</sub>
+</p>
+
+<p align="center">
+  <a href="https://loganthp.github.io/Koi-Dashboard/">
+    🌊 Open Interactive Koi Aquarium
+  </a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/LoganthP/Koi-Dashboard">
+    📘 View Repository
+  </a>
+</p>
+
 
 <p><sub>🐟 Watch my GitHub activity come to life!</sub></p>
 <p><a href="https://loganthp.github.io/Koi-Dashboard/">🌊 Open Interactive Koi Aquarium</a></p>
