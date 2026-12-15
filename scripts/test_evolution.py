@@ -3,13 +3,23 @@ import unittest
 import datetime as dt
 from unittest.mock import patch
 from PIL import Image
-from generate_evolution import render, get_github_stats
+from generate_evolution import render, get_github_stats, REPOS
 
 
 def example(growth, names):
     return {'growth':growth,'languages':[{'name':n,'color':c,'fraction':1/len(names)} for n,c in names]}
 
 class FishEvolutionTests(unittest.TestCase):
+    def test_repository_query_has_balanced_braces(self):
+        depth=0
+        for character in REPOS:
+            if character=='{':
+                depth+=1
+            elif character=='}':
+                depth-=1
+                self.assertGreaterEqual(depth,0)
+        self.assertEqual(depth,0)
+
     def test_growth_changes_fish_body_geometry(self):
         tiny=render(example(0,[('Python','#3572A5')]),0).convert('RGBA')
         huge=render(example(1,[('Python','#3572A5')]),0).convert('RGBA')
