@@ -481,7 +481,7 @@ Koi-Dashboard/
 | 🎨 Language scales | GitHub GraphQL language metadata | Every detected language keeps its own Linguist colour; scale shares are weighted by code bytes |
 | 💻 Languages | GitHub GraphQL repository language connections | All public repositories owned by the account, including forks and archived repositories; private repository code is excluded |
 
-The contribution summary and calendar share one public feed. Event metrics are separate, because GitHub contributions can include activity the public events endpoint doesn't show. The time-of-day and weekday charts show **event times, not actual coding hours**. No GitHub token is embedded in the browser; API rate limits and third-party availability apply.
+The contribution summary and category breakdown come from the workflow's GitHub GraphQL snapshot. The calendar's day-by-day visualization still uses the public jogruber feed and may be delayed or unavailable. Recent event metrics are separate because the Events API is not a complete contribution ledger. The time-of-day and weekday charts show **event times, not actual coding hours**. No GitHub token is embedded in the browser; the workflow uses its built-in token server-side.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -490,7 +490,7 @@ The contribution summary and calendar share one public feed. Event metrics are s
 <details>
 <summary><b>🐟 The fish is missing</b></summary>
 
-The **Generate koi** workflow hasn't produced `koi/koi.gif` and `koi/koi-dashboard.gif` yet, or its commit didn't reach `main`. Run it manually once. If the push fails, check **Settings → Actions → General → Workflow permissions** and any branch protection rules.
+The **Generate koi** workflow hasn't produced `koi/koi.gif`, `koi/koi-dashboard.gif` and `koi/evolution.json` yet, or its commit didn't reach `main`. Run it manually once and check the renderer-test step. If the push fails, check **Settings → Actions → General → Workflow permissions** and any branch protection rules.
 
 </details>
 
