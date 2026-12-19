@@ -100,14 +100,11 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
 @media(max-width:420px){.growth-tile{padding:11px}.latest-day{grid-template-columns:minmax(90px,1fr) minmax(40px,.8fr) 34px;gap:7px}}
 
 
-/* True Git Koi pigment key: five equal columns, based on GitHub language colors. */
-.koi-palette-panel{margin-top:14px;padding:16px}.koi-palette-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.koi-palette-heading h2{margin:0}.koi-palette-heading .desc{margin:5px 0 0}.koi-palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-top:14px;padding-bottom:5px}
-.pigment-card{min-width:0;border:1px solid #2b5061;background:linear-gradient(145deg,#0d2532,#0a1a28);border-radius:12px;padding:12px}.pigment-card-head{display:grid;grid-template-columns:18px auto 1fr;gap:6px;align-items:center}.pigment-swatch{width:16px;height:16px;border-radius:5px;border:1px solid #ffffff55;grid-row:span 2}.pigment-card-head strong{font-size:13px}.pigment-tone{font-size:10px;color:#9bb7c4}.pigment-share{grid-column:2/4;font-size:17px;color:#e8fbf4;font-variant-numeric:tabular-nums}.pigment-hex{display:block;font-size:10px;color:#a8c2cf;margin:7px 0 8px}.pigment-share-track{height:6px;border-radius:20px;background:#203847;overflow:hidden}.pigment-share-track i{display:block;height:100%;border-radius:20px}.pigment-languages{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.pigment-language{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:7px;background:#193343;color:#cde1e7;font-size:10px;max-width:100%}.pigment-language i{width:7px;height:7px;flex:0 0 7px;border-radius:50%}.pigment-empty{color:#7f9aa9;font-size:10px}.koi-palette-footnote{font-size:11px;line-height:1.5;color:#8faeb9;margin:12px 0 0}
 .koi-hover-legend{position:absolute;z-index:6;right:16px;bottom:18px;width:min(440px,calc(100% - 32px));max-height:230px;overflow:auto;padding:12px 14px;border:1px solid #8eddd477;border-radius:14px;background:#061923eF;box-shadow:0 12px 35px #0008;backdrop-filter:blur(12px);pointer-events:none}.koi-hover-legend>strong{display:block;font-size:10px;letter-spacing:.15em;color:#b8f6e7;margin-bottom:9px}.koi-hover-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.koi-hover-item{display:grid;grid-template-columns:11px 1fr;align-items:center;gap:4px;font-size:10px;color:#d9edf0;min-width:0}.koi-hover-item i{width:10px;height:10px;border-radius:3px;border:1px solid #ffffff55}.koi-hover-item b{grid-column:2;color:#a9c6cf;font-size:9px;overflow-wrap:anywhere;line-height:1.2}.growth-meter{height:8px;border-radius:20px;background:#203b49;overflow:hidden;margin-top:9px}.growth-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#328b78,#8cf2c6);border-radius:20px;transition:width .6s ease}.contribution-types-wrap{margin-top:16px;padding-top:14px;border-top:1px solid #263f51}.contribution-type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin-top:9px}.contribution-type-card{padding:11px 12px;border:1px solid #29495b;border-radius:11px;background:#0d1f2e}.contribution-type-card span{display:block;color:#9bb7c4;font-size:11px}.contribution-type-card strong{display:block;color:#e8fbf4;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}.language-note{margin-top:10px}
 .contrib-legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;color:var(--muted);font-size:11px}.contrib-level{display:grid;grid-template-columns:14px 1fr;column-gap:7px;align-items:center;min-width:0}.contrib-level i{display:block;width:14px;height:14px;border-radius:4px;grid-row:span 2}.contrib-level i[data-level="0"]{background:#151d26}.contrib-level i[data-level="1"]{background:#0e4429}.contrib-level i[data-level="2"]{background:#006d32}.contrib-level i[data-level="3"]{background:#26a641}.contrib-level i[data-level="4"]{background:#39d353}.contrib-level span{color:#d0e1e6}.contrib-level small{font-size:9px;color:#829eab}
 #koi{transform-origin:center center;}
-@media(max-width:850px){.koi-palette-grid{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}}
-@media(max-width:560px){.koi-palette-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.contrib-legend{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.contrib-level{grid-template-columns:12px 1fr;column-gap:4px}.contrib-level i{width:12px;height:12px}.contrib-level span{font-size:9px}.contrib-level small{font-size:8px}.koi-hover-legend{right:10px;bottom:10px;width:calc(100% - 20px)}}
+
+@media(max-width:560px){.contrib-legend{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.contrib-level{grid-template-columns:12px 1fr;column-gap:4px}.contrib-level i{width:12px;height:12px}.contrib-level span{font-size:9px}.contrib-level small{font-size:8px}.koi-hover-legend{right:10px;bottom:10px;width:calc(100% - 20px)}}
 @media(prefers-reduced-motion:reduce){.growth-meter span{transition:none}}
 .lang-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
 .lang-tile{min-width:0;padding:10px 11px;border:1px solid #2c4a61;border-radius:14px;background:linear-gradient(180deg,#0d2031,#10283a)}
@@ -117,12 +114,31 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
 .lang-tile .pct{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.1}
 .lang-tile .micro{height:6px;border-radius:999px;background:#22384a;overflow:hidden}
 .lang-tile .micro span{display:block;height:100%;border-radius:999px}
-@media(max-width:600px){.lang-mosaic{grid-template-columns:1fr}}
+@media(max-width:600px){
+/* Compact chromatic language fingerprint: one proportional spectrum plus every detected language. */
+.dashboard-pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px}
+.dashboard-pair>.panel{display:flex;flex-direction:column;min-width:0;min-height:0}
+.dashboard-pair #types{display:flex;flex:1;flex-direction:column;justify-content:space-around;min-height:170px}
+.dashboard-pair #types .barrow{margin:7px 0;grid-template-columns:minmax(84px,.9fr) minmax(0,3fr) 34px;gap:9px}
+.dashboard-pair #languages{display:flex;flex:1;flex-direction:column;min-width:0}
+.language-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;color:var(--muted);font-size:11px}
+.language-summary strong{color:#e9fbf5;font-size:13px}
+.language-summary .language-total{margin-left:auto;font-size:10px;letter-spacing:.12em;color:#8fb8c2}
+.language-spectrum{display:flex;width:100%;height:9px;overflow:hidden;border-radius:999px;background:#1d3444;box-shadow:inset 0 0 0 1px #ffffff0b}
+.language-spectrum span{display:block;min-width:2px;height:100%;border-right:1px solid #07162088}
+.language-constellation{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:11px}
+.language-orbit{display:flex;align-items:center;gap:6px;min-width:0;min-height:27px;padding:5px 7px;border:1px solid color-mix(in srgb,var(--language-color) 40%,#284353);border-radius:8px;background:linear-gradient(105deg,color-mix(in srgb,var(--language-color) 15%,#0b1d2b),#0b1d2b 72%);font-size:10px}
+.language-orbit i{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--language-color);box-shadow:0 0 9px color-mix(in srgb,var(--language-color) 55%,transparent)}
+.language-orbit span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d8eaf0}
+.language-orbit strong{margin-left:auto;flex:0 0 auto;color:#a8c8d0;font-size:10px;font-variant-numeric:tabular-nums}
+@media(max-width:950px){.language-constellation{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:750px){.dashboard-pair{grid-template-columns:1fr}.dashboard-pair #types{min-height:150px}.language-constellation{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.language-constellation{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-pair #types .barrow{grid-template-columns:minmax(78px,1fr) minmax(0,2fr) 30px}}
 .aquarium{background:radial-gradient(ellipse at 48% 42%,#1a6570 0%,#104253 38%,#092535 70%,#061522 100%)}
 
 </style>
 </head>
-<body><nav class="sticky-nav" aria-label="Main navigation"><div class="nav-inner"><a class="brand" id="brand" href="#top">🐟 Loganth / KOI</a><div class="nav-links"><a href="#aquarium">Aquarium</a><a href="#growth-pack">Growth</a><a href="#contributions">Contributions</a><a href="#insights">Insights</a><a href="#koi-palette-panel">Koi colors</a><a id="linkedin-link" href="https://www.linkedin.com/in/loganth-p-158667280/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="back-link" id="profile-link" href="https://github.com/LoganthP">↗ GitHub profile</a></div></div></nav><main class="wrap" id="top">
+<body><nav class="sticky-nav" aria-label="Main navigation"><div class="nav-inner"><a class="brand" id="brand" href="#top">🐟 Loganth / KOI</a><div class="nav-links"><a href="#aquarium">Aquarium</a><a href="#growth-pack">Growth</a><a href="#contributions">Contributions</a><a href="#insights">Insights</a><a href="#languages-section">Languages</a><a id="linkedin-link" href="https://www.linkedin.com/in/loganth-p-158667280/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="back-link" id="profile-link" href="https://github.com/LoganthP">↗ GitHub profile</a></div></div></nav><main class="wrap" id="top">
 <header><div class="eyebrow">Live GitHub activity · Interactive aquarium</div><h1 id="page-title">🐟 Loganth's GitHub Koi</h1><p>Your GitHub languages become the koi's colored scales; your lifetime contributions shape its growth.</p></header>
 <div class="topline"><span class="eyebrow">KOI / AQUARIUM</span><span id="status" class="status" role="status">Loading public GitHub data…</span></div>
 <section class="aquarium" id="aquarium" aria-label="Interactive koi aquarium">
@@ -137,7 +153,6 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
   <span class="watermark">DRAG THE FISH • EXPLORE BELOW</span>
 </section>
 <div class="controls"><button class="btn" id="follow">Enable cursor follow</button><button class="btn" id="reset">Center koi</button><button class="btn" id="refresh">Refresh activity</button></div>
-<section id="koi-palette-panel" class="panel koi-palette-panel" aria-label="Koi language color legend"><div class="koi-palette-heading"><div><h2>GitHub language colours on your koi</h2><p class="desc">Every detected language keeps its own GitHub Linguist colour. Scale coverage is weighted by source-code bytes across all public repositories you own.</p></div><span class="sub">Hover over the fish to see its language key</span></div><div id="koi-palette" class="koi-palette-grid"><div class="loading">Loading every language…</div></div><p class="koi-palette-footnote">The colour share represents each language's fraction of measured source-code bytes, not per-commit language attribution. All public owned repositories are included, including forks and archived repositories; private repository code is not exposed.</p></section>
 <section id="growth-pack" class="growth-pack panel" aria-label="Koi growth and contribution summary">
  <div class="section-head" style="margin:0 0 12px"><h2>Your koi growth & contribution pulse</h2><span id="growth-updated" role="status">Loading latest contribution data…</span></div>
  <div class="growth-grid">
@@ -168,7 +183,7 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
   <div class="contrib-level"><i data-level="4"></i><span>Very high</span><small>Level 4</small></div>
  </div>
 </section>
-<div class="layout" style="margin-top:14px"><section id="events" class="panel"><h2>Recent public event types</h2><p class="desc">Recent pushes, pull requests, issues, reviews and other public events. These are separate from lifetime contribution totals.</p><div id="types" class="loading">Loading event breakdown…</div></section><section id="languages-section" class="panel"><h2>Repository languages</h2><p class="desc">Leading languages by source-code bytes. The full language-colour key appears above.</p><div id="languages" class="loading">Loading repositories…</div></section></div>
+<div class="layout dashboard-pair" style="margin-top:14px"><section id="events" class="panel"><h2>Recent public event types</h2><p class="desc">Recent pushes, pull requests, issues, reviews and other public events. These are separate from lifetime contribution totals.</p><div id="types" class="loading">Loading event breakdown…</div></section><section id="languages-section" class="panel"><h2>Repository languages</h2><p class="desc">A compact language fingerprint across your public repositories, weighted by source-code bytes.</p><div id="languages" class="loading">Loading repositories…</div></section></div>
 <section id="insights" class="panel" style="margin-top:16px"><div class="section-head" style="margin:0 0 5px"><h2>Productivity & workflow insights</h2><span class="sub">Public event timestamps · displayed in your browser's timezone</span></div><p class="desc">These charts count public GitHub events, not hours spent coding or individual commits. Limited to the latest 100 public events returned by the API.</p><div class="two-plots"><div><h3>Activity by day of week</h3><div id="weekday-chart" class="loading">Loading events…</div></div><div><h3>Activity by time of day</h3><div id="hour-chart" class="hour-grid" aria-label="Public events grouped into two-hour intervals">Loading events…</div></div></div></section>
 
 <p class="tip">The original Asagi koi artwork is preserved: its silhouette, proportions, fins, tail, face and animation are never redrawn. Only existing body-scale pixels receive your GitHub language colours. Lifetime contributions control the displayed size of that same fish. Daily GitHub Actions refresh the scale colours and matching data.</p>
@@ -392,45 +407,42 @@ async function loadEvents() {
 function formatBytes(value){const bytes=Math.max(0,Number(value)||0);if(bytes<1024)return bytes.toLocaleString()+' B';const units=['KB','MB','GB','TB'];let amount=bytes/1024,index=0;while(amount>=1024&&index<units.length-1){amount/=1024;index++;}return amount.toFixed(amount>=10?1:2)+' '+units[index];}
 async function loadLanguages(){
  const data=koiSnapshot,languages=Array.isArray(data?.languages)?data.languages:[];
- const chart=$('languages'),palette=$('koi-palette'),hover=$('koi-hover-swatches');
- chart.replaceChildren();palette.replaceChildren();hover.replaceChildren();
- if(!languages.length){chart.textContent='Full language-byte data is not available yet. Run the Generate koi workflow.';palette.textContent='Waiting for the full language-colored koi snapshot.';hover.textContent='Language data not published yet.';return;}
+ const chart=$('languages'),hover=$('koi-hover-swatches');
+ chart.replaceChildren();hover.replaceChildren();
+ if(!languages.length){
+   chart.textContent='Full language-byte data is not available yet. Run the Generate koi workflow.';
+   hover.textContent='Language data not published yet.';
+   return;
+ }
  const totalBytes=languages.reduce((sum,item)=>sum+Math.max(0,Number(item.bytes)||0),0);
  const repoCount=Math.max(0,Number(data.publicOwnedRepositories)||0);
- const note=document.createElement('p');note.className='desc language-note';note.textContent=repoCount.toLocaleString()+' public repositories owned by @'+USER+' · '+languages.length+' languages · includes forks and archived repositories · weighted by source bytes.';chart.append(note);
- const grid=document.createElement('div');grid.className='lang-mosaic';
- for(const language of languages.slice(0,8)){
-   const bytes=Math.max(0,Number(language.bytes)||0),color=language.color||'#8294a7',share=totalBytes?bytes/totalBytes:0;
-   const tile=document.createElement('article');tile.className='lang-tile';
-   const top=document.createElement('div');top.className='lang-tile-top';
-   const swatch=document.createElement('i');swatch.className='koi-hover-swatch';swatch.style.backgroundColor=color;
-   const title=document.createElement('h3');title.textContent=language.name;top.append(swatch,title);
-   const meta=document.createElement('div');meta.className='meta';
-   const byteLabel=document.createElement('span');byteLabel.textContent=formatBytes(bytes);
-   const repoLabel=document.createElement('span');repoLabel.textContent=(Number(language.repositories)||0)+' repos';
-   meta.append(byteLabel,repoLabel);
-   const percentage=document.createElement('div');percentage.className='pct';percentage.textContent=(share*100).toFixed(1)+'%';
-   const track=document.createElement('div');track.className='micro';
-   const fill=document.createElement('span');fill.style.width=(share*100)+'%';fill.style.backgroundColor=color;track.append(fill);
-   tile.append(top,meta,percentage,track);grid.append(tile);
- }
- chart.append(grid);
+ const summary=document.createElement('div');summary.className='language-summary';
+ const total=document.createElement('strong');total.textContent=languages.length+' languages';
+ const repos=document.createElement('span');repos.textContent=repoCount.toLocaleString()+' public repositories';
+ const method=document.createElement('span');method.className='language-total';method.textContent='SOURCE-BYTE SHARE';
+ summary.append(total,repos,method);
+ const spectrum=document.createElement('div');spectrum.className='language-spectrum';spectrum.setAttribute('role','img');spectrum.setAttribute('aria-label','Proportional language colour spectrum across all public repositories');
+ const grid=document.createElement('div');grid.className='language-constellation';
  for(const language of languages){
    const bytes=Math.max(0,Number(language.bytes)||0),color=language.color||'#8294a7',share=totalBytes?bytes/totalBytes:0;
-   const card=document.createElement('article');card.className='pigment-card';
-   const head=document.createElement('div');head.className='pigment-card-head';
-   const swatch=document.createElement('span');swatch.className='pigment-swatch';swatch.style.background=color;
-   const name=document.createElement('strong');name.textContent=language.name;
-   const tone=document.createElement('span');tone.className='pigment-tone';tone.textContent=(Number(language.repositories)||0)+' repos';
-   const pct=document.createElement('b');pct.className='pigment-share';pct.textContent=(share*100).toFixed(1)+'%';
-   head.append(swatch,name,tone,pct);
-   const hex=document.createElement('code');hex.className='pigment-hex';hex.textContent=color.toUpperCase()+' · '+formatBytes(bytes);
-   const bar=document.createElement('div');bar.className='pigment-share-track';const barFill=document.createElement('i');barFill.style.width=(share*100)+'%';barFill.style.background=color;bar.append(barFill);
-   const detail=document.createElement('div');detail.className='pigment-languages';
-   const source=document.createElement('span');source.className='pigment-language';const dot=document.createElement('i');dot.style.background=color;const labelText=document.createElement('span');labelText.textContent=language.colorSource||'GitHub language colour';source.append(dot,labelText);detail.append(source);
-   card.append(head,hex,bar,detail);card.title=language.name+' · '+(share*100).toFixed(2)+'% of measured source bytes';palette.append(card);
-   const hoverItem=document.createElement('div');hoverItem.className='koi-hover-item';const hoverDot=document.createElement('i');hoverDot.style.background=color;const hoverLabel=document.createElement('span');hoverLabel.textContent=language.name;const hoverValue=document.createElement('b');hoverValue.textContent=color.toUpperCase()+' · '+(share*100).toFixed(1)+'%';hoverItem.append(hoverDot,hoverLabel,hoverValue);hoverItem.title=language.name+': '+formatBytes(bytes)+' across '+(Number(language.repositories)||0)+' repositories';hover.append(hoverItem);
+   const segment=document.createElement('span');segment.style.flexGrow=String(Math.max(0.002,share));segment.style.flexBasis='0';segment.style.backgroundColor=color;
+   segment.title=language.name+' · '+(share*100).toFixed(2)+'% · '+formatBytes(bytes);spectrum.append(segment);
+   const item=document.createElement('div');item.className='language-orbit';item.style.setProperty('--language-color',color);
+   const dot=document.createElement('i');
+   const name=document.createElement('span');name.textContent=language.name;
+   const pct=document.createElement('strong');pct.textContent=(share*100).toFixed(1)+'%';
+   item.append(dot,name,pct);
+   item.title=language.name+' · '+(share*100).toFixed(2)+'% of measured source bytes · '+formatBytes(bytes)+' · '+(Number(language.repositories)||0)+' repositories';
+   grid.append(item);
+   const hoverItem=document.createElement('div');hoverItem.className='koi-hover-item';
+   const hoverDot=document.createElement('i');hoverDot.style.background=color;
+   const hoverLabel=document.createElement('span');hoverLabel.textContent=language.name;
+   const hoverValue=document.createElement('b');hoverValue.textContent=color.toUpperCase()+' · '+(share*100).toFixed(1)+'%';
+   hoverItem.append(hoverDot,hoverLabel,hoverValue);
+   hoverItem.title=language.name+': '+formatBytes(bytes)+' across '+(Number(language.repositories)||0)+' repositories';
+   hover.append(hoverItem);
  }
+ chart.append(summary,spectrum,grid);
  $('koi').title='Your language-colored Git Koi · '+languages.map(item=>item.name+' '+item.color).join(' · ');
 }
 async function refresh() {
@@ -445,7 +457,7 @@ async function refresh() {
     console.error('Event loading failed:', results[0].reason);
   }
   if (results[1].status === 'rejected') {
-    $('languages').textContent = results[1].reason?.message || 'Could not load repositories'; const palette=$('koi-palette'); if(palette) palette.textContent='Could not load palette data.';
+    $('languages').textContent = results[1].reason?.message || 'Could not load repositories';
     console.error('Repository loading failed:', results[1].reason);
   }
   $('status').textContent = results.every(x => x.status === 'fulfilled')
