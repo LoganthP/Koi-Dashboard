@@ -302,35 +302,14 @@ async function loadContributions(){
     history.replaceChildren();
     status.textContent='Contribution calendar unavailable. The third-party service may be temporarily down.';
     status.className='contrib-alert';
-    $('growth-updated').textContent=koiSnapshot?.observed_on?'Using koi snapshot · '+koiSnapshot.observed_on:'Latest contribution data unavailable';
-    if(koiSnapshot)applyKoiGrowth(koiSnapshot.total_contributions);
+    $('growth-updated').textContent=koiSnapshot?.observedOn?'Using koi snapshot · '+koiSnapshot.observedOn:'Latest contribution data unavailable';
+    if(koiSnapshot)applyKoiGrowth(koiSnapshot.lifetimeContributions);
     $('latest-contributions').textContent='Could not load the latest active days.';
     console.warn('Contribution calendar failed',err);
   }
 }
 
 
-const FALLBACK_LANGUAGE_COLORS={TypeScript:'#3178c6',JavaScript:'#f1e05a',Python:'#3572A5',HTML:'#e34c26',CSS:'#663399',Java:'#b07219',C:'#555555','C++':'#f34b7d','C#':'#7355dd',Go:'#00ADD8',Rust:'#dea584',Kotlin:'#A97BFF',Swift:'#F05138',PHP:'#4F5D95',Ruby:'#701516',Shell:'#89e051',Jupyter:'#DA5B0B',Dart:'#00B4AB',Vue:'#41b883',Svelte:'#ff3e00',Astro:'#ff5a03',SCSS:'#c6538c',Dockerfile:'#384d54',Makefile:'#427819',Unknown:null};
-const KOI_PIGMENTS=[
- {id:'beni',name:'Beni',tone:'Red',color:'#e43b44',description:'Red pigment'},
- {id:'sumi',name:'Sumi',tone:'Ink',color:'#3a4466',description:'Dark ink pigment'},
- {id:'ki',name:'Ki',tone:'Yellow',color:'#fee761',description:'Yellow pigment'},
- {id:'orenji',name:'Orenji',tone:'Orange',color:'#f77622',description:'Orange pigment'},
- {id:'ai',name:'Ai',tone:'Silver on Asagi',color:'#c0cbdc',description:'Blue-family pigment rendered pale silver on Asagi'}
-];
-async function loadGitHubLanguageColors(){
- try{const response=await fetch('https://raw.githubusercontent.com/ozh/github-colors/master/colors.json',{cache:'force-cache'});if(!response.ok)throw new Error('Language color catalogue unavailable');const data=await response.json();const result={};for(const [name,entry] of Object.entries(data)){result[name]=entry&&typeof entry.color==='string'?entry.color:null;}return result;}
- catch(error){console.warn('Using bundled GitHub language color fallback:',error);return Object.fromEntries(Object.entries(FALLBACK_LANGUAGE_COLORS));}
-}
-function selectKoiPigment(hex){
- if(!hex||!/^#?[0-9a-f]{6}$/i.test(hex))return 'sumi';
- const raw=hex.replace('#','');const r=parseInt(raw.slice(0,2),16)/255,g=parseInt(raw.slice(2,4),16)/255,b=parseInt(raw.slice(4,6),16)/255;
- const max=Math.max(r,g,b),min=Math.min(r,g,b),chroma=max-min,lightness=(max+min)/2;
- const denominator=1-Math.abs(2*lightness-1),saturation=denominator===0?0:chroma/denominator;
- if(chroma<0.12||saturation<0.2)return 'sumi';
- let hue;if(max===r)hue=60*(((g-b)/chroma)%6);else if(max===g)hue=60*((b-r)/chroma+2);else hue=60*((r-g)/chroma+4);hue=(hue+360)%360;
- if(hue<18||hue>=330)return 'beni';if(hue<45)return 'orenji';if(hue<160)return 'ki';return 'ai';
-}
 function showBars(container,entries){container.replaceChildren();if(!entries.length){container.textContent='No public data returned.';return}const max=Math.max(...entries.map(x=>x[1]),1);for(const [name,n] of entries){const row=document.createElement('div');row.className='barrow';const label=document.createElement('span');label.textContent=name;const track=document.createElement('div');track.className='track';const bar=document.createElement('div');bar.className='fill';bar.style.width=Math.max(3,100*n/max)+'%';track.append(bar);const count=document.createElement('strong');count.textContent=n;row.append(label,track,count);container.append(row)}}
 const eventNames={PushEvent:'Push',PullRequestEvent:'Pull request',IssuesEvent:'Issue',IssueCommentEvent:'Issue comment',PullRequestReviewEvent:'PR review',CreateEvent:'Create',DeleteEvent:'Delete',WatchEvent:'Star',ForkEvent:'Fork',ReleaseEvent:'Release'};
 async function api(url) {
