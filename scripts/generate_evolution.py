@@ -331,10 +331,11 @@ def scale_language_assignments(languages, scale_count):
     else:
         weights = [weight / total for weight in weights]
 
+    original_indices = list(range(len(languages)))
     if scale_count < len(languages):
         selected = sorted(range(len(languages)), key=lambda index: (-weights[index], index))[:scale_count]
         weights = [weights[index] for index in selected]
-        languages = [languages[index] for index in selected]
+        original_indices = selected
 
     # Reserve one scale per language, then apportion the remaining scales by
     # largest remainder. This prevents small-but-real languages disappearing.
@@ -355,7 +356,7 @@ def scale_language_assignments(languages, scale_count):
         for index, quota in enumerate(quotas):
             current[index] += quota
         winner = max(range(len(current)), key=lambda index: (current[index], -index))
-        assignments.append(winner)
+        assignments.append(original_indices[winner])
         current[winner] -= scale_count
     return assignments
 
