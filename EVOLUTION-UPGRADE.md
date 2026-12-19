@@ -32,6 +32,7 @@ The collector requests the GitHub contribution calendar from account creation th
 - Pull requests opened.
 - Pull-request reviews.
 - Repositories created.
+- Other or unclassified calendar contributions when the calendar total exceeds the named category totals.
 - Restricted contribution count, separately, when GitHub exposes it to the viewer.
 
 The lifetime contribution total controls the koi's body length and thickness through a smooth logarithmic growth curve. The latest seven-day total controls a capped row of dorsal markers. The aquarium also scales the rendered fish for display; its manual zoom remains available.
