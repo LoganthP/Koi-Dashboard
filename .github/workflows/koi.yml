@@ -40,7 +40,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.S)
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.S)
           if not scripts or not scripts[-1].strip():
               raise SystemExit("No inline dashboard script found")
           Path("/tmp/koi-dashboard-inline.js").write_text(scripts[-1], encoding="utf-8")
