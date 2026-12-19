@@ -1,9 +1,11 @@
 """Offline regression checks for full-coverage language and contribution rendering."""
 import datetime as dt
+import importlib.util
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from generate_evolution import (
     CONTRIBUTION_FIELDS,
@@ -14,9 +16,16 @@ from generate_evolution import (
     generated_language_color,
     get_github_stats,
     resolve_language_color,
-    render,
     scale_language_assignments,
 )
+
+_PREPARE_PATH = Path(__file__).with_name("prepare-dashboard-koi.py")
+_PREPARE_SPEC = importlib.util.spec_from_file_location("prepare_dashboard_koi", _PREPARE_PATH)
+prepare_dashboard_koi = importlib.util.module_from_spec(_PREPARE_SPEC)
+_PREPARE_SPEC.loader.exec_module(prepare_dashboard_koi)
+centered_frame = prepare_dashboard_koi.centered_frame
+recolor_scale_pixels = prepare_dashboard_koi.recolor_scale_pixels
+
 
 
 def example(growth, languages):
@@ -50,28 +59,40 @@ class FishEvolutionTests(unittest.TestCase):
             self.assertIn(field, QUERY)
         self.assertIn("totalContributions", QUERY)
 
-    def test_growth_changes_fish_body_geometry(self):
-        tiny = render(example(0, [("Python", "#3572A5")]), 0).convert("RGBA")
-        large = render(example(1, [("Python", "#3572A5")]), 0).convert("RGBA")
-        small_box = tiny.getchannel("A").getbbox()
-        large_box = large.getchannel("A").getbbox()
-        self.assertGreater(large_box[2] - large_box[0], small_box[2] - small_box[0])
-        self.assertGreater(large_box[3] - large_box[1], small_box[3] - small_box[1])
-
-    def test_every_language_color_is_rendered(self):
+    def test_scale_recoloring_preserves_original_silhouette_and_fin_pixels(self):
+        source = Image.new("RGBA", (320, 320), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(source)
+        # Synthetic body follows the original Asagi diagonal centerline.
+        draw.line((104, 190, 263, 108), fill=(232, 205, 132, 255), width=48)
+        draw.line((104, 190, 263, 108), fill=(45, 57, 67, 255), width=2)
+        # A fin and an eye are outside the scale mask and must remain untouched.
+        draw.polygon([(184, 111), (174, 75), (207, 102)], fill=(238, 91, 61, 255))
+        draw.ellipse((258, 103, 264, 109), fill=(15, 22, 30, 255))
         languages = [
-            ("TypeScript", "#3178C6"),
-            ("Python", "#3572A5"),
-            ("JavaScript", "#F1E05A"),
-            ("HTML", "#E34C26"),
-            ("C++", "#F34B7D"),
-            ("Rust", "#DEA584"),
+            {"name": "TypeScript", "fraction": .40, "color": "#3178C6"},
+            {"name": "Python", "fraction": .24, "color": "#3572A5"},
+            {"name": "JavaScript", "fraction": .17, "color": "#F1E05A"},
+            {"name": "HTML", "fraction": .09, "color": "#E34C26"},
+            {"name": "C++", "fraction": .06, "color": "#F34B7D"},
+            {"name": "Rust", "fraction": .04, "color": "#DEA584"},
         ]
-        image = render(example(0.7, languages), 0).convert("RGB")
-        pixels = set(image.getdata())
-        for _, color in languages:
-            value = tuple(int(color[index:index + 2], 16) for index in (1, 3, 5))
-            self.assertIn(value, pixels)
+        result, scale_count = recolor_scale_pixels(source, languages)
+        self.assertGreaterEqual(scale_count, len(languages))
+        self.assertEqual(source.getchannel("A").tobytes(), result.getchannel("A").tobytes())
+        self.assertEqual(source.getpixel((180, 90)), result.getpixel((180, 90)))
+        self.assertEqual(source.getpixel((261, 106)), result.getpixel((261, 106)))
+        changed = sum(a != b for a, b in zip(source.getdata(), result.getdata()))
+        self.assertGreater(changed, 50)
+
+    def test_centering_keeps_the_original_fish_pixel_scale(self):
+        source = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+        ImageDraw.Draw(source).line((170, 340, 340, 170), fill=(230, 205, 130, 255), width=42)
+        centered = centered_frame(source)
+        self.assertEqual(centered.size, (320, 320))
+        source_box = source.getchannel("A").getbbox()
+        centered_box = centered.getchannel("A").getbbox()
+        self.assertEqual(centered_box[2] - centered_box[0], source_box[2] - source_box[0])
+        self.assertEqual(centered_box[3] - centered_box[1], source_box[3] - source_box[1])
 
     def test_scale_allocation_includes_each_language_when_pixels_allow(self):
         languages = [
