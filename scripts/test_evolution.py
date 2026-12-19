@@ -82,6 +82,17 @@ class FishEvolutionTests(unittest.TestCase):
         self.assertEqual(len(assignments), 120)
         self.assertEqual(set(assignments), {0, 1, 2})
 
+    def test_scale_allocation_handles_more_languages_than_visible_pixels(self):
+        languages = [
+            {"fraction": 0.8},
+            {"fraction": 0.15},
+            {"fraction": 0.05},
+        ]
+        assignments = scale_language_assignments(languages, 2)
+        self.assertEqual(len(assignments), 2)
+        self.assertTrue(set(assignments).issubset({0, 1, 2}))
+        self.assertIn(0, assignments)
+
     def test_unknown_language_gets_stable_valid_color(self):
         first = generated_language_color("AnUnlistedLanguage")
         second = generated_language_color("AnUnlistedLanguage")
