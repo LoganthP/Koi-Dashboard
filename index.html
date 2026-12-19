@@ -50,8 +50,6 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .repo-meta{display:flex;flex-wrap:wrap;gap:12px;color:#9eb4c7;font-size:12px}.small-note{font-size:12px;color:#91a7bc;margin:10px 0 0}
 .two-plots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hour-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:130px;margin-top:16px}
 .hour-bar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;align-items:center;font-size:10px;color:#9db3c5}.hour-bar span{width:75%;min-height:2px;border-radius:4px 4px 0 0;background:linear-gradient(#72e6cf,#378ad4)}
-.select-control{padding:8px 10px;border:1px solid #365d70;background:#112d40;color:#e4f5ff;border-radius:9px}
-.customize{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}.customize label{font-size:12px;color:#b6d0de}.customize input{vertical-align:middle}
 .feed-list{display:grid;gap:10px}.feed-entry{border-bottom:1px solid #30455b;padding:7px 0 12px}.feed-entry:last-child{border:0}.feed-entry a{font-weight:650}.feed-entry small{display:block;color:#8fa8b9;margin-top:4px}
 #koi-missing{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80%,420px);padding:16px;text-align:center;color:#b3d8e6;background:#0a1928e8;border:1px solid #365d70;border-radius:14px}
 #koi{transition:filter .25s,width .25s,height .25s}#aquarium{transition:background .3s}
@@ -111,6 +109,16 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
 @media(max-width:850px){.koi-palette-grid{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}}
 @media(max-width:560px){.koi-palette-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.contrib-legend{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.contrib-level{grid-template-columns:12px 1fr;column-gap:4px}.contrib-level i{width:12px;height:12px}.contrib-level span{font-size:9px}.contrib-level small{font-size:8px}.koi-hover-legend{right:10px;bottom:10px;width:calc(100% - 20px)}}
 @media(prefers-reduced-motion:reduce){.growth-meter span{transition:none}}
+.lang-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.lang-tile{min-width:0;padding:10px 11px;border:1px solid #2c4a61;border-radius:14px;background:linear-gradient(180deg,#0d2031,#10283a)}
+.lang-tile-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.lang-tile h3{margin:0;font-size:14px;overflow-wrap:anywhere}
+.lang-tile .meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}
+.lang-tile .pct{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.1}
+.lang-tile .micro{height:6px;border-radius:999px;background:#22384a;overflow:hidden}
+.lang-tile .micro span{display:block;height:100%;border-radius:999px}
+@media(max-width:600px){.lang-mosaic{grid-template-columns:1fr}}
+.aquarium{background:radial-gradient(ellipse at 48% 42%,#1a6570 0%,#104253 38%,#092535 70%,#061522 100%)}
 
 </style>
 </head>
@@ -129,9 +137,7 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
   <span class="watermark">DRAG THE FISH • EXPLORE BELOW</span>
 </section>
 <div class="controls"><button class="btn" id="follow">Enable cursor follow</button><button class="btn" id="reset">Center koi</button><button class="btn" id="refresh">Refresh activity</button></div>
-<div class="customize" aria-label="Koi appearance controls"><label for="koi-theme">Aquarium style</label><select id="koi-theme" class="select-control"><option value="classic">Classic</option><option value="arctic">Arctic</option><option value="neon">Neon</option><option value="sunset">Sunset</option></select><label for="koi-scale">Fish size <output id="scale-text">100%</output></label><input id="koi-scale" type="range" min="65" max="135" value="100" step="5"/></div>
 <section id="koi-palette-panel" class="panel koi-palette-panel" aria-label="Koi language color legend"><div class="koi-palette-heading"><div><h2>GitHub language colours on your koi</h2><p class="desc">Every detected language keeps its own GitHub Linguist colour. Scale coverage is weighted by source-code bytes across all public repositories you own.</p></div><span class="sub">Hover over the fish to see its language key</span></div><div id="koi-palette" class="koi-palette-grid"><div class="loading">Loading every language…</div></div><p class="koi-palette-footnote">The colour share represents each language's fraction of measured source-code bytes, not per-commit language attribution. All public owned repositories are included, including forks and archived repositories; private repository code is not exposed.</p></section>
-<p class="tip">The koi swims freely with changing directions, tail movement and occasional jumps/splashes. Its growth follows your lifetime contribution total, and the original Asagi fish design is retained.</p>
 <section id="growth-pack" class="growth-pack panel" aria-label="Koi growth and contribution summary">
  <div class="section-head" style="margin:0 0 12px"><h2>Your koi growth & contribution pulse</h2><span id="growth-updated" role="status">Loading latest contribution data…</span></div>
  <div class="growth-grid">
@@ -162,7 +168,7 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
   <div class="contrib-level"><i data-level="4"></i><span>Very high</span><small>Level 4</small></div>
  </div>
 </section>
-<div class="layout" style="margin-top:14px"><section id="events" class="panel"><h2>Recent public event types</h2><p class="desc">Recent pushes, pull requests, issues, reviews and other public events. These are separate from lifetime contribution totals.</p><div id="types" class="loading">Loading event breakdown…</div></section><section id="languages-section" class="panel"><h2>All repository languages</h2><p class="desc">Every detected language, ranked by source-code bytes across all public repositories you own.</p><div id="languages" class="loading">Loading repositories…</div></section></div>
+<div class="layout" style="margin-top:14px"><section id="events" class="panel"><h2>Recent public event types</h2><p class="desc">Recent pushes, pull requests, issues, reviews and other public events. These are separate from lifetime contribution totals.</p><div id="types" class="loading">Loading event breakdown…</div></section><section id="languages-section" class="panel"><h2>Repository languages</h2><p class="desc">Leading languages by source-code bytes. The full language-colour key appears above.</p><div id="languages" class="loading">Loading repositories…</div></section></div>
 <section id="insights" class="panel" style="margin-top:16px"><div class="section-head" style="margin:0 0 5px"><h2>Productivity & workflow insights</h2><span class="sub">Public event timestamps · displayed in your browser's timezone</span></div><p class="desc">These charts count public GitHub events, not hours spent coding or individual commits. Limited to the latest 100 public events returned by the API.</p><div class="two-plots"><div><h3>Activity by day of week</h3><div id="weekday-chart" class="loading">Loading events…</div></div><div><h3>Activity by time of day</h3><div id="hour-chart" class="hour-grid" aria-label="Public events grouped into two-hour intervals">Loading events…</div></div></div></section>
 
 <p class="tip">The original Asagi koi artwork is preserved: its silhouette, proportions, fins, tail, face and animation are never redrawn. Only existing body-scale pixels receive your GitHub language colours. Lifetime contributions control the displayed size of that same fish. Daily GitHub Actions refresh the scale colours and matching data.</p>
@@ -339,23 +345,14 @@ function renderProductivity(events){
 
 
 function setupCustomization(){
- const theme=$('koi-theme'),scale=$('koi-scale'),sizeText=$('scale-text');
  renderSize=()=>{
-   const zoom=Number(scale.value)/100;
    const available=Math.max(150,Math.min(aqua.clientWidth*.82,aqua.clientHeight*.84));
-   const size=Math.max(120,Math.min(available,Math.round(contributionBaseSize*zoom)));
+   const size=Math.max(120,Math.min(available,contributionBaseSize));
    fish.style.width=size+'px';fish.style.height=size+'px';
-   sizeText.textContent=scale.value+'% · '+size+'px';
    const display=$('fish-size-display');if(display)display.textContent=size+' px';
  };
- const styles={
-  classic:'radial-gradient(ellipse at 47% 40%,#1a5867,#113847 42%,#071925 91%)',
-  arctic:'radial-gradient(ellipse at 48% 40%,#2c677b,#17324d 57%,#091728)',
-  neon:'radial-gradient(ellipse at 48% 42%,#315375,#1a2e58 55%,#091426)',
-  sunset:'radial-gradient(ellipse at 45% 40%,#67445b,#3b284f 53%,#131727)'
- };
- theme.addEventListener('change',()=>aqua.style.background=styles[theme.value]);
- scale.addEventListener('input',()=>{renderSize();ensureInside();setFishVisual();});window.addEventListener('resize',()=>{renderSize();ensureInside();setFishVisual();});renderSize();ensureInside();setFishVisual();
+ aqua.style.background='radial-gradient(ellipse at 48% 42%,#1a6570 0%,#104253 38%,#092535 70%,#061522 100%)';
+ window.addEventListener('resize',()=>{renderSize();ensureInside();setFishVisual();});renderSize();ensureInside();setFishVisual();
 }
 
 
@@ -399,16 +396,27 @@ async function loadLanguages(){
  chart.replaceChildren();palette.replaceChildren();hover.replaceChildren();
  if(!languages.length){chart.textContent='Full language-byte data is not available yet. Run the Generate koi workflow.';palette.textContent='Waiting for the full language-colored koi snapshot.';hover.textContent='Language data not published yet.';return;}
  const totalBytes=languages.reduce((sum,item)=>sum+Math.max(0,Number(item.bytes)||0),0);
- const maxBytes=Math.max(1,...languages.map(item=>Number(item.bytes)||0));
  const repoCount=Math.max(0,Number(data.publicOwnedRepositories)||0);
  const note=document.createElement('p');note.className='desc language-note';note.textContent=repoCount.toLocaleString()+' public repositories owned by @'+USER+' · '+languages.length+' languages · includes forks and archived repositories · weighted by source bytes.';chart.append(note);
+ const grid=document.createElement('div');grid.className='lang-mosaic';
+ for(const language of languages.slice(0,8)){
+   const bytes=Math.max(0,Number(language.bytes)||0),color=language.color||'#8294a7',share=totalBytes?bytes/totalBytes:0;
+   const tile=document.createElement('article');tile.className='lang-tile';
+   const top=document.createElement('div');top.className='lang-tile-top';
+   const swatch=document.createElement('i');swatch.className='koi-hover-swatch';swatch.style.backgroundColor=color;
+   const title=document.createElement('h3');title.textContent=language.name;top.append(swatch,title);
+   const meta=document.createElement('div');meta.className='meta';
+   const byteLabel=document.createElement('span');byteLabel.textContent=formatBytes(bytes);
+   const repoLabel=document.createElement('span');repoLabel.textContent=(Number(language.repositories)||0)+' repos';
+   meta.append(byteLabel,repoLabel);
+   const percentage=document.createElement('div');percentage.className='pct';percentage.textContent=(share*100).toFixed(1)+'%';
+   const track=document.createElement('div');track.className='micro';
+   const fill=document.createElement('span');fill.style.width=(share*100)+'%';fill.style.backgroundColor=color;track.append(fill);
+   tile.append(top,meta,percentage,track);grid.append(tile);
+ }
+ chart.append(grid);
  for(const language of languages){
    const bytes=Math.max(0,Number(language.bytes)||0),color=language.color||'#8294a7',share=totalBytes?bytes/totalBytes:0;
-   const row=document.createElement('div');row.className='barrow';
-   const label=document.createElement('span');label.textContent=language.name;
-   const track=document.createElement('div');track.className='track';
-   const fill=document.createElement('div');fill.className='fill';fill.style.width=Math.max(bytes?1:0,bytes/maxBytes*100)+'%';fill.style.background=color;track.append(fill);
-   const count=document.createElement('strong');count.textContent=formatBytes(bytes);row.append(label,track,count);row.title=language.name+' · '+formatBytes(bytes)+' · '+(share*100).toFixed(2)+'% · '+(Number(language.repositories)||0)+' repositories';chart.append(row);
    const card=document.createElement('article');card.className='pigment-card';
    const head=document.createElement('div');head.className='pigment-card-head';
    const swatch=document.createElement('span');swatch.className='pigment-swatch';swatch.style.background=color;

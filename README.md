@@ -65,7 +65,7 @@
 
 **GitHub Koi Dashboard** is a customizable, static GitHub Pages app. It pairs the original animated **Asagi** koi from Anthony Yalong's [Git Koi](https://github.com/yalongwastaken/git-koi) project with your public GitHub activity.
 
-You can drag the fish, turn on cursor following, let it swim freely in random directions, watch for the occasional jump and splash, switch aquarium themes and explore your contribution history.
+You can drag the fish, turn on cursor following, let it swim freely in random directions, watch for the occasional jump and splash, and explore your contribution history. The aquarium uses a fixed Neon palette, and contribution totals control the fish's display size.
 
 > [!NOTE]
 > The original upstream Asagi animation is the aquarium fish. Its artwork, silhouette, proportions, fins, tail, face and frame-by-frame movement are preserved. The workflow only recolors existing body-scale pixels with GitHub Linguist colours; lifetime contributions control the displayed size of that same fish. No replacement fish is drawn.
@@ -84,7 +84,7 @@ You can drag the fish, turn on cursor following, let it swim freely in random di
 - 🫧 Drag-and-drop and **cursor-follow** controls
 - 🐠 Autonomous swimming with random turns and occasional jump/splash moments
 - 📏 The original fish grows uniformly on screen with lifetime contributions; its anatomy and proportions never change
-- 🎨 Four themes: **Classic**, **Arctic**, **Neon**, **Sunset**
+- 🌊 Fixed **Neon** aquarium palette; the theme and manual size controls are removed
 - 📱 Mobile-friendly layout
 
 </td>
@@ -96,6 +96,7 @@ You can drag the fish, turn on cursor following, let it swim freely in random di
 - 🟩 Full-year contribution calendar with scrollable history
 - 🧩 Lifetime commits, issues, pull requests, reviews, repository creations and unclassified calendar totals
 - 💻 Every detected language across all public owned repositories, weighted by code bytes
+- 🧩 A compact language mosaic previews the leading languages; the full koi-colour key remains available
 - 🕒 Event weekday and time-of-day distributions
 
 </td>

@@ -20,9 +20,9 @@ Public activity depends on the chosen username, but the workflow generates the f
 
 ## 3. Generate koi
 
-Open **Actions → Generate koi → Run workflow**. The original Git Koi action generates the Asagi GIF at `koi/koi.gif`. The next step uses `scripts/prepare-dashboard-koi.py` to create a centered `koi/koi-dashboard.gif` for autonomous aquarium movement and a sanitized `koi/koi-data.json` containing the exact language shares, GitHub language colours, and total contribution count from the same snapshot; all three assets are committed. If pushing fails, check repository Actions permissions and any branch protection rules.
+Open **Actions → Generate koi → Run workflow**. The upstream action refreshes `koi/koi.gif`; the workflow collects public language and contribution data into `koi/evolution.json`, recolors only existing scale pixels to create `koi/koi-dashboard.gif`, and commits the generated assets. If pushing fails, check repository Actions permissions and any branch protection rules.
 
-The `schedule` requests a daily regeneration at **00:20 UTC**; GitHub may delay or skip it. The workflow runs by default from the default branch. Scheduled workflows can be disabled after long repository inactivity.
+The `schedule` requests a daily run at **00:20 UTC**; GitHub may delay or skip it. The workflow runs by default from the default branch. Scheduled workflows can be disabled after long repository inactivity.
 
 ## 4. Deploy
 
@@ -49,17 +49,9 @@ GitHub READMEs cannot run JavaScript. The drag controls and charts work on GitHu
 
 ## 6. Troubleshooting
 
-- **Fish missing:** the Generate koi workflow has not generated `koi/koi.gif` and `koi/koi-dashboard.gif`, or the branch did not receive the generated commit. Run the workflow manually once.
+- **Fish missing:** the workflow has not generated `koi/koi.gif` and `koi/koi-dashboard.gif`, or the branch did not receive the generated commit.
 - **Pages 404:** Pages source must be GitHub Actions and the deployment workflow must succeed. Verify repository name and case-sensitive URL path.
 - **Events empty:** public Events API is limited to recent public history and may be rate-limited; use the refresh button or inspect browser Developer Tools → Network. Missing events are not equivalent to zero GitHub contributions.
 - **Calendar unavailable:** third-party contribution service may be down or cached; the aquarium still works.
-- **Different GitHub account:** the koi workflow defaults to the repository owner. Keep the repository owner and `config.js` username aligned, or update the workflow `login` value.
+- **Different fish than profile:** action defaults to the repository owner; match the `login` parameter to `config.js` username when needed.
 - **Forks:** GitHub Actions may be disabled initially on a fork; manually enable in Actions settings.
-
-## Fish colours and contribution-driven growth
-
-The upstream Git Koi generator uses GitHub language colours to choose its fish pigments, contribution totals to grow the body, streaks to add markings, and recent activity to choose its swim behavior. The dashboard shows the five Asagi pigment groups (Beni/red, Sumi/ink, Ki/yellow, Orenji/orange, and Ai/silver on Asagi) in an equally spaced legend. Hover over the fish to reveal the compact key. The legend reads the sanitized data file created from the exact upstream snapshot, so its GitHub language colours and repository shares match the fish generator. Percentages are repository shares, not exact fish-pixel percentages. Before the first workflow run, the dashboard uses a public owned-repository fallback.
-
-The live contribution calendar also has a separate five-level green intensity key. Lifetime contributions drive a visible growth meter and responsive display size using the upstream Git Koi growth curve. The size slider changes viewing zoom only. The contribution pack shows rolling 365-day, 30-day and 7-day totals, current streak, best day, and the seven most recent active days.
-
-If the contribution provider is unavailable, the fish still uses its upstream snapshot for growth and the summary reports that live rolling contribution data could not be loaded. The upstream nightly workflow regenerates `koi/koi.gif` with the current language and contribution snapshot, then rebuilds `koi/koi-dashboard.gif` and `koi/koi-data.json`.
