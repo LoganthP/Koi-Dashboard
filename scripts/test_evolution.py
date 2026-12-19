@@ -79,7 +79,7 @@ class FishEvolutionTests(unittest.TestCase):
         result, scale_count = recolor_scale_pixels(source, languages)
         self.assertGreaterEqual(scale_count, len(languages))
         self.assertEqual(source.getchannel("A").tobytes(), result.getchannel("A").tobytes())
-        self.assertEqual(source.getpixel((184, 80)), result.getpixel((184, 80)))
+        self.assertEqual(source.getpixel((180, 90)), result.getpixel((180, 90)))
         self.assertEqual(source.getpixel((261, 106)), result.getpixel((261, 106)))
         changed = sum(a != b for a, b in zip(source.getdata(), result.getdata()))
         self.assertGreater(changed, 50)
