@@ -461,7 +461,7 @@ Koi-Dashboard/
 │   └── test_evolution.py           # Unit tests for the renderer
 ├── config.js                       # Public profile configuration
 ├── index.html                      # Aquarium, contribution data and charts
-├── EVOLUTION-UPGRADE.md            # Notes on the experimental evolution koi
+├── EVOLUTION-UPGRADE.md            # Data coverage and renderer architecture
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 ├── THIRD_PARTY.md
