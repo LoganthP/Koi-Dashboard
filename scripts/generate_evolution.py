@@ -4,6 +4,7 @@
 This module writes only koi/evolution.json. It never draws or replaces fish
 artwork; prepare-dashboard-koi.py recolors the original Asagi GIF's scales.
 """
+import colorsys
 import datetime as dt
 import hashlib
 import json
