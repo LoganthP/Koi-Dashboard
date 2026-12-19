@@ -154,6 +154,22 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
 @media(max-width:1050px){.language-constellation{grid-template-columns:repeat(4,minmax(0,1fr))}.pulse-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){.pulse-panel{padding:18px}.pulse-heading{flex-direction:column}.pulse-period{align-self:flex-start}.language-constellation{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.pulse-panel{padding:15px}.pulse-heading h2{font-size:20px}.pulse-section-heading{align-items:flex-start;flex-direction:column;gap:5px}.pulse-bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pulse-bars .barrow{padding:10px}.language-constellation{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.language-orbit{min-height:72px;padding:8px}.language-orbit-name{font-size:11px}.language-orbit-top strong{font-size:11px}.language-orbit-meta{font-size:8px;gap:3px}}
+
+/* Language distribution hover linking */
+.language-spectrum{position:relative;isolation:isolate;cursor:crosshair;touch-action:pan-y}
+.language-spectrum span{position:relative;cursor:pointer;transition:filter .16s ease,opacity .16s ease,box-shadow .16s ease}
+.language-spectrum.has-active span:not(.is-active){filter:brightness(.42) saturate(.55);opacity:.72}
+.language-spectrum span.is-active{z-index:2;filter:brightness(1.35) saturate(1.2);box-shadow:inset 0 0 0 1px #f4fffc,0 0 13px var(--language-color)}
+.language-spectrum span:focus-visible{z-index:3;outline:2px solid #f4fffc;outline-offset:2px}
+.language-orbit.is-active{transform:translateY(-2px) scale(1.015);border-color:var(--language-color);box-shadow:0 0 0 1px color-mix(in srgb,var(--language-color) 60%,transparent),0 0 20px color-mix(in srgb,var(--language-color) 30%,transparent)}
+.language-orbit.is-dimmed{opacity:.48;filter:saturate(.55)}
+.koi-hover-swatches.has-active .koi-hover-item:not(.is-active){opacity:.32}
+.koi-hover-item.is-active{padding:5px 7px;margin:-5px -7px;border-radius:8px;background:color-mix(in srgb,var(--language-color) 18%,#0c2130);outline:1px solid color-mix(in srgb,var(--language-color) 65%,transparent)}
+#koi.language-linked-active{filter:drop-shadow(0 0 16px var(--active-language-color)) drop-shadow(0 13px 10px #0008)}
+.language-hover-readout{display:flex;align-items:center;gap:8px;min-height:28px;margin-top:8px;padding:5px 9px;border:1px solid #31536a;border-radius:8px;background:#0a1d2b;color:#cce5e8;font-size:11px}
+.language-hover-readout[hidden]{display:none}
+.language-hover-readout i{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--language-color);box-shadow:0 0 10px var(--language-color)}
+
 </style>
 </head>
 <body><nav class="sticky-nav" aria-label="Main navigation"><div class="nav-inner"><a class="brand" id="brand" href="#top">🐟 Loganth / KOI</a><div class="nav-links"><a href="#aquarium">Aquarium</a><a href="#growth-pack">Growth</a><a href="#contributions">Contributions</a><a href="#insights">Insights</a><a href="#activity-language">Activity & code</a><a id="linkedin-link" href="https://www.linkedin.com/in/loganth-p-158667280/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="back-link" id="profile-link" href="https://github.com/LoganthP">↗ GitHub profile</a></div></div></nav><main class="wrap" id="top">
@@ -179,14 +195,13 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
   <div class="growth-tile"><span>Last 30 days</span><strong id="growth-30">—</strong><small>Recent contribution momentum</small></div>
   <div class="growth-tile"><span>Last 7 days</span><strong id="growth-7">—</strong><small>Latest weekly activity</small></div>
  </div>
- <div class="contribution-types-wrap"><span class="sub">LIFETIME CONTRIBUTION TYPES</span><div id="contribution-types" class="contribution-type-grid"><span class="loading">Loading commits, issues, pull requests and reviews…</span></div><p class="desc">GitHub's contribution calendar separates commits, issues, pull requests, pull-request reviews and repositories created. Restricted contributions, when shared by GitHub, are shown separately.</p></div>
+ <div class="contribution-types-wrap"><span class="sub">LIFETIME CONTRIBUTION TYPES</span><div id="contribution-types" class="contribution-type-grid"><span class="loading">Loading commits, issues, pull requests and reviews…</span></div></div>
  <div class="growth-lower">
   <div class="growth-note"><span class="sub">KOI GROWTH</span><p><strong id="growth-stage">Waiting for contribution data</strong></p><p>Growth progress: <strong id="fish-growth-percent">—</strong></p><div class="growth-meter" aria-label="Koi growth progress"><span id="fish-growth-fill"></span></div><p>Current fish size: <strong id="fish-size-display">—</strong></p><p>Current streak: <strong id="growth-streak">—</strong></p><p>Best contribution day: <strong id="growth-bestday">—</strong></p></div>
   <div class="latest-days"><h3>Latest contribution days</h3><div id="latest-contributions" class="loading">Loading your latest active days…</div></div>
  </div>
- <p class="desc">The dashboard koi is regenerated daily from the same GitHub GraphQL snapshot shown here. The original upstream <code>koi/koi.gif</code> remains separate for your profile README.</p>
-</section>
-<div class="section-head"><h2>Activity overview</h2><span class="sub">Public events in the last 30 days · not GitHub contribution totals</span></div>
+ </section>
+<div class="section-head"><h2>Activity overview</h2></div>
 <div class="metrics"><div class="metric"><span class="lbl">Public events retrieved</span><strong id="total" class="num">—</strong></div><div class="metric"><span class="lbl">Push events</span><strong id="pushes" class="num">—</strong></div><div class="metric"><span class="lbl">PR events</span><strong id="prs" class="num">—</strong></div><div class="metric"><span class="lbl">Active days (visible data)</span><strong id="days" class="num">—</strong></div></div>
 <section id="contributions" class="panel contrib-panel" aria-label="GitHub contribution calendar">
  <div class="section-head" style="margin:0 0 6px"><h2>GitHub contribution calendar</h2><span class="sub">Scroll down for previous years · swipe sideways on narrow screens</span></div>
@@ -220,7 +235,7 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
     <div id="languages" class="loading">Loading repository languages…</div>
   </div>
 </section>
-<section id="insights" class="panel" style="margin-top:16px"><div class="section-head" style="margin:0 0 5px"><h2>Productivity & workflow insights</h2><span class="sub">Public event timestamps · displayed in your browser's timezone</span></div><p class="desc">These charts count public GitHub events, not hours spent coding or individual commits. Limited to the latest 100 public events returned by the API.</p><div class="two-plots"><div><h3>Activity by day of week</h3><div id="weekday-chart" class="loading">Loading events…</div></div><div><h3>Activity by time of day</h3><div id="hour-chart" class="hour-grid" aria-label="Public events grouped into two-hour intervals">Loading events…</div></div></div></section>
+<section id="insights" class="panel" style="margin-top:16px"><div class="section-head" style="margin:0 0 5px"><h2>Productivity & workflow insights</h2></div><div class="two-plots"><div><h3>Activity by day of week</h3><div id="weekday-chart" class="loading">Loading events…</div></div><div><h3>Activity by time of day</h3><div id="hour-chart" class="hour-grid" aria-label="Public events grouped into two-hour intervals">Loading events…</div></div></div></section>
 
 <p class="tip">The original Asagi koi artwork is preserved: its silhouette, proportions, fins, tail, face and animation are never redrawn. Only existing body-scale pixels receive your GitHub language colours. Lifetime contributions control the displayed size of that same fish. Daily GitHub Actions refresh the scale colours and matching data.</p>
 <footer>Built for <a id="footer-profile" href="https://github.com/LoganthP" target="_blank" rel="noopener noreferrer">@LoganthP</a> · No tokens embedded · No private activity displayed</footer>
@@ -457,13 +472,42 @@ async function loadLanguages(){
  const repos=document.createElement('span');repos.textContent=repoCount.toLocaleString()+' public repositories';
  const method=document.createElement('span');method.className='language-total';method.textContent='SOURCE-BYTE DISTRIBUTION';
  summary.append(total,repos,method);
- const spectrum=document.createElement('div');spectrum.className='language-spectrum';spectrum.setAttribute('role','img');spectrum.setAttribute('aria-label','Proportional language colour spectrum across all public repositories');
+ const spectrum=document.createElement('div');spectrum.className='language-spectrum';spectrum.setAttribute('role','group');spectrum.setAttribute('aria-label','Hover or focus a language colour segment to highlight that language');
+ const readout=document.createElement('div');readout.className='language-hover-readout';readout.hidden=true;readout.setAttribute('aria-live','polite');
+ const readoutDot=document.createElement('i');const readoutText=document.createElement('span');readout.append(readoutDot,readoutText);
  const grid=document.createElement('div');grid.className='language-constellation';
+ const segments=[],cards=[],hoverItems=[];
+ function highlightLanguage(index){
+   const active=Number.isInteger(index)&&index>=0&&index<languages.length?index:-1;
+   spectrum.classList.toggle('has-active',active>=0);
+   hover.classList.toggle('has-active',active>=0);
+   segments.forEach((node,i)=>node.classList.toggle('is-active',i===active));
+   cards.forEach((node,i)=>{node.classList.toggle('is-active',i===active);node.classList.toggle('is-dimmed',active>=0&&i!==active);});
+   hoverItems.forEach((node,i)=>node.classList.toggle('is-active',i===active));
+   fish.classList.toggle('language-linked-active',active>=0);
+   if(active<0){readout.hidden=true;fish.style.removeProperty('--active-language-color');return;}
+   const language=languages[active],bytes=Math.max(0,Number(language.bytes)||0),share=totalBytes?bytes/totalBytes:0,color=language.color||'#8294a7';
+   readout.style.setProperty('--language-color',color);readoutDot.style.backgroundColor=color;
+   readoutText.textContent=language.name+' · '+(share*100).toFixed(1)+'% · '+formatBytes(bytes)+' · '+(Number(language.repositories)||0)+' repos';
+   readout.hidden=false;fish.style.setProperty('--active-language-color',color);
+ }
+ spectrum.addEventListener('pointerleave',()=>highlightLanguage(-1));
+ spectrum.addEventListener('focusout',event=>{if(!spectrum.contains(event.relatedTarget))highlightLanguage(-1);});
+ grid.addEventListener('pointerleave',()=>{if(!spectrum.matches(':hover'))highlightLanguage(-1);});
+ grid.addEventListener('focusout',event=>{if(!grid.contains(event.relatedTarget)&&!spectrum.contains(event.relatedTarget))highlightLanguage(-1);});
  for(const language of languages){
+   const index=segments.length;
    const bytes=Math.max(0,Number(language.bytes)||0),color=language.color||'#8294a7',share=totalBytes?bytes/totalBytes:0;
-   const segment=document.createElement('span');segment.style.flexGrow=String(Math.max(0.002,share));segment.style.flexBasis='0';segment.style.backgroundColor=color;
-   segment.title=language.name+' · '+(share*100).toFixed(2)+'% · '+formatBytes(bytes);spectrum.append(segment);
-   const item=document.createElement('article');item.className='language-orbit';item.style.setProperty('--language-color',color);
+   const segment=document.createElement('span');segment.style.flexGrow=String(Math.max(0.002,share));segment.style.flexBasis='0';segment.style.backgroundColor=color;segment.style.setProperty('--language-color',color);
+   segment.dataset.languageIndex=String(index);segment.tabIndex=0;segment.setAttribute('role','img');
+   segment.setAttribute('aria-label',language.name+' · '+(share*100).toFixed(1)+'% · '+formatBytes(bytes));
+   segment.title=language.name+' · '+(share*100).toFixed(2)+'% · '+formatBytes(bytes);
+   segment.addEventListener('pointerenter',()=>highlightLanguage(index));
+   segment.addEventListener('focus',()=>highlightLanguage(index));
+   segments.push(segment);spectrum.append(segment);
+   const item=document.createElement('article');item.className='language-orbit';item.style.setProperty('--language-color',color);item.dataset.languageIndex=String(index);item.tabIndex=0;
+   item.addEventListener('pointerenter',()=>highlightLanguage(index));
+   item.addEventListener('focus',()=>highlightLanguage(index));
    const top=document.createElement('div');top.className='language-orbit-top';
    const nameWrap=document.createElement('span');nameWrap.className='language-orbit-name';
    const dot=document.createElement('i');const name=document.createElement('span');name.textContent=language.name;nameWrap.append(dot,name);
@@ -481,10 +525,11 @@ async function loadLanguages(){
    const hoverLabel=document.createElement('span');hoverLabel.textContent=language.name;
    const hoverValue=document.createElement('b');hoverValue.textContent=color.toUpperCase()+' · '+(share*100).toFixed(1)+'%';
    hoverItem.append(hoverDot,hoverLabel,hoverValue);
+   hoverItem.style.setProperty('--language-color',color);
    hoverItem.title=language.name+': '+formatBytes(bytes)+' across '+(Number(language.repositories)||0)+' repositories';
-   hover.append(hoverItem);
+   hover.append(hoverItem);hoverItems.push(hoverItem);cards.push(item);
  }
- chart.append(summary,spectrum,grid);
+ chart.append(summary,spectrum,readout,grid);
  $('koi').title='Your language-colored Git Koi · '+languages.map(item=>item.name+' '+item.color).join(' · ');
 }
 async function refresh() {
