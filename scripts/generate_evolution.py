@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build a data-driven dashboard koi from GitHub's public GraphQL data.
+"""Collect complete public GitHub language and contribution data.
 
-The upstream Git Koi Action still owns koi/koi.gif for the profile README.
-This renderer writes only koi/koi-dashboard.gif and koi/evolution.json.
-Every language returned by GitHub is retained and weighted by source bytes.
+This module writes only koi/evolution.json. It never draws or replaces fish
+artwork; prepare-dashboard-koi.py recolors the original Asagi GIF's scales.
 """
 import datetime as dt
 import hashlib
