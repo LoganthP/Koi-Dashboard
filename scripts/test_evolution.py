@@ -125,7 +125,7 @@ class FishEvolutionTests(unittest.TestCase):
                             "weeks": [{
                                 "contributionDays": [{
                                     "date": now.date().isoformat(),
-                                    "contributionCount": 22,
+                                    "contributionCount": 23,
                                 }]
                             }],
                         },
