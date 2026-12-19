@@ -121,7 +121,7 @@ class FishEvolutionTests(unittest.TestCase):
                         "totalRepositoryContributions": 1,
                         "restrictedContributionsCount": 0,
                         "contributionCalendar": {
-                            "totalContributions": 22,
+                            "totalContributions": 23,
                             "weeks": [{
                                 "contributionDays": [{
                                     "date": now.date().isoformat(),
@@ -146,7 +146,8 @@ class FishEvolutionTests(unittest.TestCase):
         self.assertEqual(stats["contributionTypes"]["pullRequests"], 5)
         self.assertEqual(stats["contributionTypes"]["pullRequestReviews"], 2)
         self.assertEqual(stats["contributionTypes"]["repositories"], 1)
-        self.assertEqual(stats["lifetimeContributions"], 22)
+        self.assertEqual(stats["lifetimeContributions"], 23)
+        self.assertEqual(stats["contributionTypes"]["other"], 1)
 
 
 if __name__ == "__main__":
