@@ -1,29 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="Commit, Generate koi, Prepare GIF, Deploy Pages, Aquarium">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="Daily pipeline: test, original koi, collect GitHub data, recolour scales, commit assets, deploy Pages">
   <style>
     .box{fill:#0d2c40;stroke:#36c5e8;stroke-width:2}
-    .t{font:700 17px 'Segoe UI',Inter,Arial,sans-serif;fill:#e8f8ff;text-anchor:middle}
-    .s{font:13px 'Segoe UI',Inter,Arial,sans-serif;fill:#8fc4d8;text-anchor:middle}
-    .pulse{animation:p 5s infinite}
-    .d1{animation-delay:0s}.d2{animation-delay:1s}.d3{animation-delay:2s}.d4{animation-delay:3s}.d5{animation-delay:4s}
-    @keyframes p{0%,100%{stroke:#36c5e8;fill:#0d2c40}10%{stroke:#ff8a4c;fill:#3a2418}25%{stroke:#36c5e8;fill:#0d2c40}}
+    .n{font:700 12px 'Segoe UI',Inter,Arial,sans-serif;fill:#36c5e8;text-anchor:middle;letter-spacing:2px}
+    .t{font:700 15px 'Segoe UI',Inter,Arial,sans-serif;fill:#e8f8ff;text-anchor:middle}
+    .s{font:12px 'Segoe UI',Inter,Arial,sans-serif;fill:#8fc4d8;text-anchor:middle}
+    .pulse{animation:p 6s infinite}
+    .d1{animation-delay:0s}.d2{animation-delay:1s}.d3{animation-delay:2s}.d4{animation-delay:3s}.d5{animation-delay:4s}.d6{animation-delay:5s}
+    @keyframes p{0%,100%{stroke:#36c5e8;fill:#0d2c40}8%{stroke:#ff8a4c;fill:#3a2418}20%{stroke:#36c5e8;fill:#0d2c40}}
   </style>
-  <rect width="1200" height="150" rx="18" fill="#071d2d"/>
+  <rect width="1200" height="170" rx="18" fill="#071d2d"/>
+  <text x="600" y="26" font-family="Segoe UI,Inter,Arial,sans-serif" font-size="13" fill="#8fc4d8" text-anchor="middle" letter-spacing="3">DAILY · 00:20 UTC · 05:50 IST</text>
   <g>
-    <rect class="box pulse d1" x="30" y="35" width="190" height="80" rx="14"/>
-    <text class="t" x="125" y="70">🧑‍💻 You commit</text><text class="s" x="125" y="94">public contributions</text>
-    <rect class="box pulse d2" x="262" y="35" width="190" height="80" rx="14"/>
-    <text class="t" x="357" y="70">🐟 Generate koi</text><text class="s" x="357" y="94">git-koi · 00:20 UTC</text>
-    <rect class="box pulse d3" x="494" y="35" width="190" height="80" rx="14"/>
-    <text class="t" x="589" y="70">🎨 Colour scales</text><text class="s" x="589" y="94">Pillow · recolor existing scales</text>
-    <rect class="box pulse d4" x="726" y="35" width="190" height="80" rx="14"/>
-    <text class="t" x="821" y="70">🚀 Deploy Pages</text><text class="s" x="821" y="94">workflow_run</text>
-    <rect class="box pulse d5" x="958" y="35" width="210" height="80" rx="14"/>
-    <text class="t" x="1063" y="70">🌊 Aquarium live</text><text class="s" x="1063" y="94">*.github.io/Koi-Dashboard</text>
+    <rect class="box pulse d1" x="20"  y="45" width="172" height="96" rx="14"/>
+    <text class="n" x="106" y="68">STEP 1</text><text class="t" x="106" y="93">🧪 Test</text><text class="s" x="106" y="117">unittest + JS syntax</text>
+    <rect class="box pulse d2" x="216" y="45" width="172" height="96" rx="14"/>
+    <text class="n" x="302" y="68">STEP 2</text><text class="t" x="302" y="93">🐟 Original koi</text><text class="s" x="302" y="117">git-koi · Asagi</text>
+    <rect class="box pulse d3" x="412" y="45" width="172" height="96" rx="14"/>
+    <text class="n" x="498" y="68">STEP 3</text><text class="t" x="498" y="93">📡 Collect data</text><text class="s" x="498" y="117">GitHub GraphQL</text>
+    <rect class="box pulse d4" x="608" y="45" width="172" height="96" rx="14"/>
+    <text class="n" x="694" y="68">STEP 4</text><text class="t" x="694" y="93">🎨 Recolour scales</text><text class="s" x="694" y="117">Pillow · Linguist</text>
+    <rect class="box pulse d5" x="804" y="45" width="172" height="96" rx="14"/>
+    <text class="n" x="890" y="68">STEP 5</text><text class="t" x="890" y="93">📦 Commit assets</text><text class="s" x="890" y="117">GIFs + evolution.json</text>
+    <rect class="box pulse d6" x="1000" y="45" width="180" height="96" rx="14"/>
+    <text class="n" x="1090" y="68">STEP 6</text><text class="t" x="1090" y="93">🚀 Deploy Pages</text><text class="s" x="1090" y="117">aquarium refreshed</text>
   </g>
-  <g fill="none" stroke="#36c5e8" stroke-width="2.5" stroke-dasharray="6 6">
-    <path d="M222 75 H258"><animate attributeName="stroke-dashoffset" values="12;0" dur="0.6s" repeatCount="indefinite"/></path>
-    <path d="M454 75 H490"><animate attributeName="stroke-dashoffset" values="12;0" dur="0.6s" repeatCount="indefinite"/></path>
-    <path d="M686 75 H722"><animate attributeName="stroke-dashoffset" values="12;0" dur="0.6s" repeatCount="indefinite"/></path>
-    <path d="M918 75 H954"><animate attributeName="stroke-dashoffset" values="12;0" dur="0.6s" repeatCount="indefinite"/></path>
+  <g fill="none" stroke="#36c5e8" stroke-width="2.5" stroke-dasharray="5 5">
+    <path d="M194 93 H214"><animate attributeName="stroke-dashoffset" values="10;0" dur="0.6s" repeatCount="indefinite"/></path>
+    <path d="M390 93 H410"><animate attributeName="stroke-dashoffset" values="10;0" dur="0.6s" repeatCount="indefinite"/></path>
+    <path d="M586 93 H606"><animate attributeName="stroke-dashoffset" values="10;0" dur="0.6s" repeatCount="indefinite"/></path>
+    <path d="M782 93 H802"><animate attributeName="stroke-dashoffset" values="10;0" dur="0.6s" repeatCount="indefinite"/></path>
+    <path d="M978 93 H998"><animate attributeName="stroke-dashoffset" values="10;0" dur="0.6s" repeatCount="indefinite"/></path>
   </g>
 </svg>

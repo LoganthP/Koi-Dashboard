@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="GitHub Koi Dashboard: an interactive GitHub portfolio aquarium">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="GitHub Koi Dashboard: a data-driven GitHub portfolio aquarium">
   <defs>
     <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0b3a53"/>
@@ -81,7 +81,7 @@
   <!-- text -->
   <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" text-anchor="middle">
     <text x="600" y="150" font-size="58" font-weight="800" fill="url(#title)">GitHub Koi Dashboard</text>
-    <text x="600" y="192" font-size="21" fill="#cfeefb" opacity="0.92">An interactive GitHub portfolio aquarium · your commits make the koi grow</text>
-    <text x="600" y="224" font-size="15" fill="#8fc4d8" letter-spacing="3">LANGUAGE PIGMENTS  ·  CONTRIBUTION GROWTH  ·  AUTONOMOUS SWIMMING</text>
+    <text x="600" y="192" font-size="21" fill="#cfeefb" opacity="0.92">Your GitHub activity. Your languages. Your evolving koi.</text>
+    <text x="600" y="224" font-size="15" fill="#8fc4d8" letter-spacing="3">LANGUAGE-COLOURED SCALES  ·  CONTRIBUTION GROWTH  ·  DAILY EVOLUTION</text>
   </g>
 </svg>
