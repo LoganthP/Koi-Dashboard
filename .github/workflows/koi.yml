@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/koi.yml'
       - 'scripts/generate_evolution.py'
+      - 'scripts/prepare-dashboard-koi.py'
       - 'scripts/test_evolution.py'
       - 'index.html'
   pull_request:
@@ -63,11 +64,13 @@ jobs:
           output-dir: koi
       - name: Install renderer dependency
         run: python -m pip install --disable-pip-version-check Pillow
-      - name: Generate the language-colored dashboard koi
+      - name: Collect complete GitHub language and contribution data
         env:
           GH_TOKEN: ${{ github.token }}
           KOI_USERNAME: ${{ github.repository_owner }}
         run: python scripts/generate_evolution.py
+      - name: Recolor only the original Asagi koi scales
+        run: python scripts/prepare-dashboard-koi.py --stats koi/evolution.json
       - name: Commit generated koi assets
         shell: bash
         run: |
