@@ -7,7 +7,15 @@ on:
   push:
     paths:
       - '.github/workflows/koi.yml'
-      - 'scripts/prepare-dashboard-koi.py'
+      - 'scripts/generate_evolution.py'
+      - 'scripts/test_evolution.py'
+      - 'index.html'
+  pull_request:
+    paths:
+      - '.github/workflows/koi.yml'
+      - 'scripts/generate_evolution.py'
+      - 'scripts/test_evolution.py'
+      - 'index.html'
 
 permissions:
   contents: write
@@ -17,31 +25,58 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install renderer dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Run offline renderer and data-coverage tests
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Check dashboard JavaScript syntax
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.S)
+          if not scripts or not scripts[-1].strip():
+              raise SystemExit("No inline dashboard script found")
+          Path("/tmp/koi-dashboard-inline.js").write_text(scripts[-1], encoding="utf-8")
+          PY
+          node --check /tmp/koi-dashboard-inline.js
+
   koi:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: true
-      - name: Generate the original animated Asagi koi
+      - name: Generate the original Asagi koi for profile READMEs
         uses: yalongwastaken/git-koi@v1
         with:
           login: ${{ github.repository_owner }}
           body: asagi
           output-dir: koi
-      - name: Prepare centered aquarium animation
-        run: |
-          python -m pip install --disable-pip-version-check Pillow
-          python scripts/prepare-dashboard-koi.py --snapshot "$RUNNER_TEMP/koi-snapshot.json"
-      - name: Commit generated koi
+      - name: Install renderer dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Generate the language-colored dashboard koi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KOI_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_evolution.py
+      - name: Commit generated koi assets
         shell: bash
         run: |
-          git add koi/koi.gif koi/koi-dashboard.gif koi/koi-data.json
+          git add koi/koi.gif koi/koi-dashboard.gif koi/evolution.json
           if git diff --cached --quiet; then
-            echo 'No koi image change.'
+            echo 'No koi asset change.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: update koi animation'
+          git commit -m 'chore: update data-driven koi'
           git push

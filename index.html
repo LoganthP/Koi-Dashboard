@@ -103,48 +103,49 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
 
 
 /* True Git Koi pigment key: five equal columns, based on GitHub language colors. */
-.koi-palette-panel{margin-top:14px;padding:16px}.koi-palette-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.koi-palette-heading h2{margin:0}.koi-palette-heading .desc{margin:5px 0 0}.koi-palette-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;overflow-x:auto;padding-bottom:5px}
+.koi-palette-panel{margin-top:14px;padding:16px}.koi-palette-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.koi-palette-heading h2{margin:0}.koi-palette-heading .desc{margin:5px 0 0}.koi-palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-top:14px;padding-bottom:5px}
 .pigment-card{min-width:0;border:1px solid #2b5061;background:linear-gradient(145deg,#0d2532,#0a1a28);border-radius:12px;padding:12px}.pigment-card-head{display:grid;grid-template-columns:18px auto 1fr;gap:6px;align-items:center}.pigment-swatch{width:16px;height:16px;border-radius:5px;border:1px solid #ffffff55;grid-row:span 2}.pigment-card-head strong{font-size:13px}.pigment-tone{font-size:10px;color:#9bb7c4}.pigment-share{grid-column:2/4;font-size:17px;color:#e8fbf4;font-variant-numeric:tabular-nums}.pigment-hex{display:block;font-size:10px;color:#a8c2cf;margin:7px 0 8px}.pigment-share-track{height:6px;border-radius:20px;background:#203847;overflow:hidden}.pigment-share-track i{display:block;height:100%;border-radius:20px}.pigment-languages{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.pigment-language{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:7px;background:#193343;color:#cde1e7;font-size:10px;max-width:100%}.pigment-language i{width:7px;height:7px;flex:0 0 7px;border-radius:50%}.pigment-empty{color:#7f9aa9;font-size:10px}.koi-palette-footnote{font-size:11px;line-height:1.5;color:#8faeb9;margin:12px 0 0}
-.koi-hover-legend{position:absolute;z-index:6;right:16px;bottom:18px;width:min(390px,calc(100% - 32px));padding:12px 14px;border:1px solid #8eddd477;border-radius:14px;background:#061923eF;box-shadow:0 12px 35px #0008;backdrop-filter:blur(12px);pointer-events:none}.koi-hover-legend>strong{display:block;font-size:10px;letter-spacing:.15em;color:#b8f6e7;margin-bottom:9px}.koi-hover-swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.koi-hover-item{display:grid;grid-template-columns:11px 1fr;align-items:center;gap:4px;font-size:10px;color:#d9edf0;min-width:0}.koi-hover-item i{width:10px;height:10px;border-radius:3px;border:1px solid #ffffff55}.koi-hover-item b{grid-column:2;color:#a9c6cf;font-size:9px;overflow-wrap:anywhere;line-height:1.2}.growth-meter{height:8px;border-radius:20px;background:#203b49;overflow:hidden;margin-top:9px}.growth-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#328b78,#8cf2c6);border-radius:20px;transition:width .6s ease}
+.koi-hover-legend{position:absolute;z-index:6;right:16px;bottom:18px;width:min(440px,calc(100% - 32px));max-height:230px;overflow:auto;padding:12px 14px;border:1px solid #8eddd477;border-radius:14px;background:#061923eF;box-shadow:0 12px 35px #0008;backdrop-filter:blur(12px);pointer-events:none}.koi-hover-legend>strong{display:block;font-size:10px;letter-spacing:.15em;color:#b8f6e7;margin-bottom:9px}.koi-hover-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.koi-hover-item{display:grid;grid-template-columns:11px 1fr;align-items:center;gap:4px;font-size:10px;color:#d9edf0;min-width:0}.koi-hover-item i{width:10px;height:10px;border-radius:3px;border:1px solid #ffffff55}.koi-hover-item b{grid-column:2;color:#a9c6cf;font-size:9px;overflow-wrap:anywhere;line-height:1.2}.growth-meter{height:8px;border-radius:20px;background:#203b49;overflow:hidden;margin-top:9px}.growth-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#328b78,#8cf2c6);border-radius:20px;transition:width .6s ease}.contribution-types-wrap{margin-top:16px;padding-top:14px;border-top:1px solid #263f51}.contribution-type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin-top:9px}.contribution-type-card{padding:11px 12px;border:1px solid #29495b;border-radius:11px;background:#0d1f2e}.contribution-type-card span{display:block;color:#9bb7c4;font-size:11px}.contribution-type-card strong{display:block;color:#e8fbf4;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}.language-note{margin-top:10px}
 .contrib-legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;color:var(--muted);font-size:11px}.contrib-level{display:grid;grid-template-columns:14px 1fr;column-gap:7px;align-items:center;min-width:0}.contrib-level i{display:block;width:14px;height:14px;border-radius:4px;grid-row:span 2}.contrib-level i[data-level="0"]{background:#151d26}.contrib-level i[data-level="1"]{background:#0e4429}.contrib-level i[data-level="2"]{background:#006d32}.contrib-level i[data-level="3"]{background:#26a641}.contrib-level i[data-level="4"]{background:#39d353}.contrib-level span{color:#d0e1e6}.contrib-level small{font-size:9px;color:#829eab}
 #koi{transform-origin:center center;}
-@media(max-width:850px){.koi-palette-grid{grid-template-columns:repeat(5,minmax(135px,1fr))}}
-@media(max-width:560px){.koi-palette-grid{grid-template-columns:repeat(5,minmax(135px,1fr))}.contrib-legend{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.contrib-level{grid-template-columns:12px 1fr;column-gap:4px}.contrib-level i{width:12px;height:12px}.contrib-level span{font-size:9px}.contrib-level small{font-size:8px}.koi-hover-legend{right:10px;bottom:10px;width:calc(100% - 20px)}}
+@media(max-width:850px){.koi-palette-grid{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}}
+@media(max-width:560px){.koi-palette-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.contrib-legend{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.contrib-level{grid-template-columns:12px 1fr;column-gap:4px}.contrib-level i{width:12px;height:12px}.contrib-level span{font-size:9px}.contrib-level small{font-size:8px}.koi-hover-legend{right:10px;bottom:10px;width:calc(100% - 20px)}}
 @media(prefers-reduced-motion:reduce){.growth-meter span{transition:none}}
 
 </style>
 </head>
 <body><nav class="sticky-nav" aria-label="Main navigation"><div class="nav-inner"><a class="brand" id="brand" href="#top">🐟 Loganth / KOI</a><div class="nav-links"><a href="#aquarium">Aquarium</a><a href="#growth-pack">Growth</a><a href="#contributions">Contributions</a><a href="#insights">Insights</a><a href="#koi-palette-panel">Koi colors</a><a id="linkedin-link" href="https://www.linkedin.com/in/loganth-p-158667280/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="back-link" id="profile-link" href="https://github.com/LoganthP">↗ GitHub profile</a></div></div></nav><main class="wrap" id="top">
-<header><div class="eyebrow">Live GitHub activity · Interactive aquarium</div><h1 id="page-title">🐟 Loganth's GitHub Koi</h1><p>Your original animated Git Koi now swims freely around the aquarium, grows with your contributions, and highlights your latest GitHub momentum.</p></header>
+<header><div class="eyebrow">Live GitHub activity · Interactive aquarium</div><h1 id="page-title">🐟 Loganth's GitHub Koi</h1><p>Your GitHub languages become the koi's colored scales; your lifetime contributions shape its growth.</p></header>
 <div class="topline"><span class="eyebrow">KOI / AQUARIUM</span><span id="status" class="status" role="status">Loading public GitHub data…</span></div>
 <section class="aquarium" id="aquarium" aria-label="Interactive koi aquarium">
   <span class="bubble" style="--left:9%;--delay:-3s;--duration:13s"></span><span class="bubble" style="--left:24%;--delay:-9s;--duration:16s"></span><span class="bubble" style="--left:67%;--delay:-7s;--duration:12s"></span><span class="bubble" style="--left:85%;--delay:-5s;--duration:15s"></span>
   <span class="reef left"></span><span class="reef right"></span>
   <div class="aquarium-float" id="koi-stage-badge">GROWING KOI · LOADING CONTRIBUTIONS</div>
-  <div class="koi-hover-legend" id="koi-hover-legend" hidden role="tooltip" aria-label="Koi pigment legend">
+  <div class="koi-hover-legend" id="koi-hover-legend" hidden role="tooltip" aria-label="Koi language legend">
     <strong>YOUR KOI'S COLOUR KEY</strong>
-    <div id="koi-hover-swatches" class="koi-hover-swatches"><span>Loading language pigments…</span></div>
+    <div id="koi-hover-swatches" class="koi-hover-swatches"><span>Loading language colours…</span></div>
   </div>
   <img id="koi" src="./koi/koi-dashboard.gif" draggable="false" alt="Animated pixel-art GitHub koi fish"><p id="koi-missing" hidden role="status">Fish not generated yet. Run the Generate koi GitHub Action to create koi/koi-dashboard.gif.</p>
   <span class="watermark">DRAG THE FISH • EXPLORE BELOW</span>
 </section>
 <div class="controls"><button class="btn" id="follow">Enable cursor follow</button><button class="btn" id="reset">Center koi</button><button class="btn" id="refresh">Refresh activity</button></div>
 <div class="customize" aria-label="Koi appearance controls"><label for="koi-theme">Aquarium style</label><select id="koi-theme" class="select-control"><option value="classic">Classic</option><option value="arctic">Arctic</option><option value="neon">Neon</option><option value="sunset">Sunset</option></select><label for="koi-scale">Fish size <output id="scale-text">100%</output></label><input id="koi-scale" type="range" min="65" max="135" value="100" step="5"/></div>
-<section id="koi-palette-panel" class="panel koi-palette-panel" aria-label="Koi color legend"><div class="koi-palette-heading"><div><h2>Colours on your koi</h2><p class="desc">GitHub language colours are grouped into the five pigments used by the Asagi fish.</p></div><span class="sub">Hover over the fish to see this key</span></div><div id="koi-palette" class="koi-palette-grid"><div class="loading">Loading your language pigments…</div></div><p class="koi-palette-footnote">The colour percentages show each pigment's share of eligible public repositories, not the exact number of pixels on the fish. Contributions grow the koi; language colours determine its pigments; streaks affect its markings.</p></section>
+<section id="koi-palette-panel" class="panel koi-palette-panel" aria-label="Koi language color legend"><div class="koi-palette-heading"><div><h2>GitHub language colours on your koi</h2><p class="desc">Every detected language keeps its own GitHub Linguist colour. Scale coverage is weighted by source-code bytes across all public repositories you own.</p></div><span class="sub">Hover over the fish to see its language key</span></div><div id="koi-palette" class="koi-palette-grid"><div class="loading">Loading every language…</div></div><p class="koi-palette-footnote">The colour share represents each language's fraction of measured source-code bytes, not per-commit language attribution. All public owned repositories are included, including forks and archived repositories; private repository code is not exposed.</p></section>
 <p class="tip">The koi swims freely with changing directions, tail movement and occasional jumps/splashes. Its growth follows your lifetime contribution total, and the original Asagi fish design is retained.</p>
 <section id="growth-pack" class="growth-pack panel" aria-label="Koi growth and contribution summary">
  <div class="section-head" style="margin:0 0 12px"><h2>Your koi growth & contribution pulse</h2><span id="growth-updated" role="status">Loading latest contribution data…</span></div>
  <div class="growth-grid">
-  <div class="growth-tile"><span>Lifetime contributions</span><strong id="growth-count">—</strong><small>Same upstream snapshot used to generate the koi</small></div>
+  <div class="growth-tile"><span>Lifetime contributions</span><strong id="growth-count">—</strong><small>GitHub contribution calendar total</small></div>
   <div class="growth-tile"><span>Last 365 days</span><strong id="growth-365">—</strong><small>Rolling 365-day total</small></div>
   <div class="growth-tile"><span>Last 30 days</span><strong id="growth-30">—</strong><small>Recent contribution momentum</small></div>
   <div class="growth-tile"><span>Last 7 days</span><strong id="growth-7">—</strong><small>Latest weekly activity</small></div>
  </div>
+ <div class="contribution-types-wrap"><span class="sub">LIFETIME CONTRIBUTION TYPES</span><div id="contribution-types" class="contribution-type-grid"><span class="loading">Loading commits, issues, pull requests and reviews…</span></div><p class="desc">GitHub's contribution calendar separates commits, issues, pull requests, pull-request reviews and repositories created. Restricted contributions, when shared by GitHub, are shown separately.</p></div>
  <div class="growth-lower">
   <div class="growth-note"><span class="sub">KOI GROWTH</span><p><strong id="growth-stage">Waiting for contribution data</strong></p><p>Growth progress: <strong id="fish-growth-percent">—</strong></p><div class="growth-meter" aria-label="Koi growth progress"><span id="fish-growth-fill"></span></div><p>Current fish size: <strong id="fish-size-display">—</strong></p><p>Current streak: <strong id="growth-streak">—</strong></p><p>Best contribution day: <strong id="growth-bestday">—</strong></p></div>
   <div class="latest-days"><h3>Latest contribution days</h3><div id="latest-contributions" class="loading">Loading your latest active days…</div></div>
  </div>
- <p class="desc">The fish size and pigment key use the sanitized upstream Git Koi snapshot when available, so they match the generated GIF. Rolling contribution totals and calendar history use the public jogruber feed and may be cached or delayed.</p>
+ <p class="desc">The dashboard koi is regenerated daily from the same GitHub GraphQL snapshot shown here. The original upstream <code>koi/koi.gif</code> remains separate for your profile README.</p>
 </section>
 <div class="section-head"><h2>Activity overview</h2><span class="sub">Public events in the last 30 days · not GitHub contribution totals</span></div>
 <div class="metrics"><div class="metric"><span class="lbl">Public events retrieved</span><strong id="total" class="num">—</strong></div><div class="metric"><span class="lbl">Push events</span><strong id="pushes" class="num">—</strong></div><div class="metric"><span class="lbl">PR events</span><strong id="prs" class="num">—</strong></div><div class="metric"><span class="lbl">Active days (visible data)</span><strong id="days" class="num">—</strong></div></div>
@@ -161,10 +162,10 @@ header{padding:22px 10px 18px;margin-bottom:12px}header .eyebrow{letter-spacing:
   <div class="contrib-level"><i data-level="4"></i><span>Very high</span><small>Level 4</small></div>
  </div>
 </section>
-<div class="layout" style="margin-top:14px"><section id="events" class="panel"><h2>Event type distribution</h2><p class="desc">Pushes, pull requests, issues, reviews and other public actions.</p><div id="types" class="loading">Loading event breakdown…</div></section><section id="languages-section" class="panel"><h2>Repository languages</h2><p class="desc">Primary languages across your public, non-fork repositories.</p><div id="languages" class="loading">Loading repositories…</div></section></div>
+<div class="layout" style="margin-top:14px"><section id="events" class="panel"><h2>Recent public event types</h2><p class="desc">Recent pushes, pull requests, issues, reviews and other public events. These are separate from lifetime contribution totals.</p><div id="types" class="loading">Loading event breakdown…</div></section><section id="languages-section" class="panel"><h2>All repository languages</h2><p class="desc">Every detected language, ranked by source-code bytes across all public repositories you own.</p><div id="languages" class="loading">Loading repositories…</div></section></div>
 <section id="insights" class="panel" style="margin-top:16px"><div class="section-head" style="margin:0 0 5px"><h2>Productivity & workflow insights</h2><span class="sub">Public event timestamps · displayed in your browser's timezone</span></div><p class="desc">These charts count public GitHub events, not hours spent coding or individual commits. Limited to the latest 100 public events returned by the API.</p><div class="two-plots"><div><h3>Activity by day of week</h3><div id="weekday-chart" class="loading">Loading events…</div></div><div><h3>Activity by time of day</h3><div id="hour-chart" class="hour-grid" aria-label="Public events grouped into two-hour intervals">Loading events…</div></div></div></section>
 
-<p class="tip">The original Git Koi animation is generated daily by the upstream Git Koi action. The upstream Git Koi renderer uses GitHub language colors for its pigments and contribution totals for body growth. The dashboard adds autonomous aquarium movement and a matching five-pigment key. Public event totals are separate from contribution totals.</p>
+<p class="tip">The upstream Asagi GIF remains unchanged for your profile README. This aquarium uses a separate evolving koi: every public owned repository contributes its full GitHub language-byte breakdown, each language is painted with its own colour, and lifetime contributions grow the fish's body. Daily GitHub Actions refresh the animation and its matching data.</p>
 <footer>Built for <a id="footer-profile" href="https://github.com/LoganthP" target="_blank" rel="noopener noreferrer">@LoganthP</a> · No tokens embedded · No private activity displayed</footer>
 </main><script src="./config.js"></script><script>
 (()=>{'use strict';
@@ -190,10 +191,11 @@ let koiSnapshot=null;
 let dragging=false,following=false,dx=0,dy=0;
 let fishX=0,fishY=0,fishVX=64,fishVY=-10,fishFacing=1,lastTick=0,nextCourse=0,nextJump=0,jumpStart=0,jumpDuration=0,jumpPower=0;
 function clamp(num,min,max){return Math.max(min,Math.min(num,max))}
-function calculateKoiGrowthFraction(total){const bounded=Math.min(Math.max(0,Number(total)||0),100000);return Math.log2(1+bounded/50)/Math.log2(1+100000/50)}
+function calculateKoiGrowthFraction(total){const bounded=Math.min(Math.max(0,Number(total)||0),100000);return Math.min(1,Math.log1p(bounded)/Math.log1p(2500))}
 function getKoiDisplaySize(total){return Math.round(160+240*calculateKoiGrowthFraction(total))}
 function applyKoiGrowth(total){const safeTotal=Math.max(0,Number(total)||0);const fraction=calculateKoiGrowthFraction(safeTotal);const stage=safeTotal<50?'Young fry':safeTotal<250?'Growing koi':safeTotal<1000?'Strong koi':safeTotal<2500?'Mature koi':'Legend koi';$('growth-count').textContent=safeTotal.toLocaleString();$('growth-stage').textContent=stage+' · lifetime growth';$('koi-stage-badge').textContent=stage.toUpperCase()+' · '+safeTotal.toLocaleString()+' CONTRIBUTIONS';contributionBaseSize=getKoiDisplaySize(safeTotal);renderSize();ensureInside();setFishVisual();$('fish-growth-percent').textContent=Math.round(fraction*100)+'%';$('fish-growth-fill').style.width=(fraction*100).toFixed(1)+'%';}
-async function loadKoiSnapshot(){try{const response=await fetch('./koi/koi-data.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('No upstream koi snapshot published yet');const data=await response.json();if(data&&data.schema_version===1&&data.language_repository_counts&&Number.isFinite(Number(data.total_contributions))){koiSnapshot=data;applyKoiGrowth(data.total_contributions);return true;}throw new Error('Unsupported koi snapshot format');}catch(error){koiSnapshot=null;console.info('Using live public API fallback until the upstream koi snapshot is available.');return false;}}
+function renderContributionTypes(data){const holder=$('contribution-types');if(!holder)return;holder.replaceChildren();const labels=[['Commits','commits'],['Issues opened','issues'],['Pull requests','pullRequests'],['PR reviews','pullRequestReviews'],['Repositories created','repositories'],['Other / unclassified','other']];for(const [label,key] of labels){const card=document.createElement('div');card.className='contribution-type-card';const name=document.createElement('span');name.textContent=label;const value=document.createElement('strong');value.textContent=Math.max(0,Number(data.contributionTypes?.[key])||0).toLocaleString();card.append(name,value);holder.append(card);}const restricted=Math.max(0,Number(data.restrictedContributions)||0);if(restricted){const card=document.createElement('div');card.className='contribution-type-card';const name=document.createElement('span');name.textContent='Private / restricted';const value=document.createElement('strong');value.textContent=restricted.toLocaleString();card.append(name,value);holder.append(card);}}
+async function loadKoiSnapshot(){try{const response=await fetch('./koi/evolution.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('No language-colored koi snapshot published yet');const data=await response.json();if(data&&data.schemaVersion===2&&Array.isArray(data.languages)&&Number.isFinite(Number(data.lifetimeContributions))){koiSnapshot=data;applyKoiGrowth(data.lifetimeContributions);renderContributionTypes(data);return true;}throw new Error('Unsupported koi evolution data format');}catch(error){koiSnapshot=null;console.info('Waiting for the Generate koi workflow to publish the full evolution snapshot:',error);return false;}}
 function fishBounds(){return {w:fish.offsetWidth||230,h:fish.offsetHeight||230}}
 function ensureInside(){const {w,h}=fishBounds();fishX=clamp(fishX,0,Math.max(0,aqua.clientWidth-w));fishY=clamp(fishY,0,Math.max(0,aqua.clientHeight-h));}
 function setFishVisual(angle=0,offsetY=0){fish.style.left='0px';fish.style.top='0px';fish.style.transform=`translate(${fishX}px,${fishY+offsetY}px) scaleX(${fishFacing}) rotate(${angle}deg)`;}
@@ -256,8 +258,11 @@ async function loadContributions(){
     const byDate=new Map(entries.map(x=>[x.date,x]));
     const end=new Date(),todayKey=dayKeyUTC(end),today=dUTC(todayKey);
     const sumDays=count=>{let sum=0;for(let i=0;i<count;i++){const key=dayKeyUTC(shiftUTC(today,-i));sum+=byDate.get(key)?.count||0;}return sum;};
-    const lifetime=entries.reduce((sum,x)=>sum+x.count,0);
-    const last365=sumDays(365),last30=sumDays(30),last7=sumDays(7);
+    const calculatedLifetime=entries.reduce((sum,x)=>sum+x.count,0);
+    const lifetime=Number(koiSnapshot?.lifetimeContributions??calculatedLifetime);
+    const last365=Number(koiSnapshot?.last365Contributions??sumDays(365));
+    const last30=Number(koiSnapshot?.last30Contributions??sumDays(30));
+    const last7=Number(koiSnapshot?.last7Contributions??sumDays(7));
 
     // A current streak may begin today or yesterday if today's contribution has not arrived yet.
     let streakCursor=(byDate.get(todayKey)?.count||0)>0?todayKey:dayKeyUTC(shiftUTC(today,-1));
@@ -271,7 +276,7 @@ async function loadContributions(){
     $('growth-bestday').textContent=best.count?`${best.count.toLocaleString()} · ${dUTC(best.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}`:'No contributions yet';
 
     // Prefer the exact contribution total from the same upstream snapshot that generated the fish.
-    applyKoiGrowth(koiSnapshot?.total_contributions ?? lifetime);
+    applyKoiGrowth(koiSnapshot?.lifetimeContributions ?? lifetime);
 
     const latest=entries.filter(x=>x.count>0).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7);
     const latestBox=$('latest-contributions');latestBox.replaceChildren();
@@ -292,40 +297,19 @@ async function loadContributions(){
     for(let y=year-1;y>=year-3;y--){const first=y+'-01-01',last=y+'-12-31';if(entries.some(x=>x.date>=first&&x.date<=last))historyItems.push(makeContributionChart(first,last,byDate,String(y)));}
     history.replaceChildren(...historyItems);
     status.textContent='Contribution history refreshed · '+new Date().toLocaleTimeString();
-    $('growth-updated').textContent=(koiSnapshot?.observed_on?'Koi snapshot · '+koiSnapshot.observed_on+' · ':'')+'Updated '+new Date().toLocaleTimeString();
+    $('growth-updated').textContent=(koiSnapshot?.observedOn?'Koi snapshot · '+koiSnapshot.observedOn+' · ':'')+'Updated '+new Date().toLocaleTimeString();
   }catch(err){
     history.replaceChildren();
     status.textContent='Contribution calendar unavailable. The third-party service may be temporarily down.';
     status.className='contrib-alert';
-    $('growth-updated').textContent=koiSnapshot?.observed_on?'Using koi snapshot · '+koiSnapshot.observed_on:'Latest contribution data unavailable';
-    if(koiSnapshot)applyKoiGrowth(koiSnapshot.total_contributions);
+    $('growth-updated').textContent=koiSnapshot?.observedOn?'Using koi snapshot · '+koiSnapshot.observedOn:'Latest contribution data unavailable';
+    if(koiSnapshot)applyKoiGrowth(koiSnapshot.lifetimeContributions);
     $('latest-contributions').textContent='Could not load the latest active days.';
     console.warn('Contribution calendar failed',err);
   }
 }
 
 
-const FALLBACK_LANGUAGE_COLORS={TypeScript:'#3178c6',JavaScript:'#f1e05a',Python:'#3572A5',HTML:'#e34c26',CSS:'#663399',Java:'#b07219',C:'#555555','C++':'#f34b7d','C#':'#7355dd',Go:'#00ADD8',Rust:'#dea584',Kotlin:'#A97BFF',Swift:'#F05138',PHP:'#4F5D95',Ruby:'#701516',Shell:'#89e051',Jupyter:'#DA5B0B',Dart:'#00B4AB',Vue:'#41b883',Svelte:'#ff3e00',Astro:'#ff5a03',SCSS:'#c6538c',Dockerfile:'#384d54',Makefile:'#427819',Unknown:null};
-const KOI_PIGMENTS=[
- {id:'beni',name:'Beni',tone:'Red',color:'#e43b44',description:'Red pigment'},
- {id:'sumi',name:'Sumi',tone:'Ink',color:'#3a4466',description:'Dark ink pigment'},
- {id:'ki',name:'Ki',tone:'Yellow',color:'#fee761',description:'Yellow pigment'},
- {id:'orenji',name:'Orenji',tone:'Orange',color:'#f77622',description:'Orange pigment'},
- {id:'ai',name:'Ai',tone:'Silver on Asagi',color:'#c0cbdc',description:'Blue-family pigment rendered pale silver on Asagi'}
-];
-async function loadGitHubLanguageColors(){
- try{const response=await fetch('https://raw.githubusercontent.com/ozh/github-colors/master/colors.json',{cache:'force-cache'});if(!response.ok)throw new Error('Language color catalogue unavailable');const data=await response.json();const result={};for(const [name,entry] of Object.entries(data)){result[name]=entry&&typeof entry.color==='string'?entry.color:null;}return result;}
- catch(error){console.warn('Using bundled GitHub language color fallback:',error);return Object.fromEntries(Object.entries(FALLBACK_LANGUAGE_COLORS));}
-}
-function selectKoiPigment(hex){
- if(!hex||!/^#?[0-9a-f]{6}$/i.test(hex))return 'sumi';
- const raw=hex.replace('#','');const r=parseInt(raw.slice(0,2),16)/255,g=parseInt(raw.slice(2,4),16)/255,b=parseInt(raw.slice(4,6),16)/255;
- const max=Math.max(r,g,b),min=Math.min(r,g,b),chroma=max-min,lightness=(max+min)/2;
- const denominator=1-Math.abs(2*lightness-1),saturation=denominator===0?0:chroma/denominator;
- if(chroma<0.12||saturation<0.2)return 'sumi';
- let hue;if(max===r)hue=60*(((g-b)/chroma)%6);else if(max===g)hue=60*((b-r)/chroma+2);else hue=60*((r-g)/chroma+4);hue=(hue+360)%360;
- if(hue<18||hue>=330)return 'beni';if(hue<45)return 'orenji';if(hue<160)return 'ki';return 'ai';
-}
 function showBars(container,entries){container.replaceChildren();if(!entries.length){container.textContent='No public data returned.';return}const max=Math.max(...entries.map(x=>x[1]),1);for(const [name,n] of entries){const row=document.createElement('div');row.className='barrow';const label=document.createElement('span');label.textContent=name;const track=document.createElement('div');track.className='track';const bar=document.createElement('div');bar.className='fill';bar.style.width=Math.max(3,100*n/max)+'%';track.append(bar);const count=document.createElement('strong');count.textContent=n;row.append(label,track,count);container.append(row)}}
 const eventNames={PushEvent:'Push',PullRequestEvent:'Pull request',IssuesEvent:'Issue',IssueCommentEvent:'Issue comment',PullRequestReviewEvent:'PR review',CreateEvent:'Create',DeleteEvent:'Delete',WatchEvent:'Star',ForkEvent:'Fork',ReleaseEvent:'Release'};
 async function api(url) {
@@ -408,42 +392,38 @@ async function loadEvents() {
   renderProductivity(unique);
 
 }
+function formatBytes(value){const bytes=Math.max(0,Number(value)||0);if(bytes<1024)return bytes.toLocaleString()+' B';const units=['KB','MB','GB','TB'];let amount=bytes/1024,index=0;while(amount>=1024&&index<units.length-1){amount/=1024;index++;}return amount.toFixed(amount>=10?1:2)+' '+units[index];}
 async function loadLanguages(){
- let counts={},githubColors={};
- if(koiSnapshot?.language_repository_counts){
-   counts=koiSnapshot.language_repository_counts;githubColors=koiSnapshot.language_colors||{};
- }else{
-   const [all,colors]=await Promise.all([(async()=>{const repos=[];for(let page=1;page<=3;page++){const batch=await api(`https://api.github.com/users/${encodeURIComponent(USER)}/repos?per_page=100&page=${page}&type=owner&sort=updated`);repos.push(...batch);if(batch.length<100)break;}return repos;})(),loadGitHubLanguageColors()]);
-   githubColors=colors;for(const repo of all){if(repo.fork||repo.archived||!repo.language)continue;counts[repo.language]=(counts[repo.language]||0)+1;}
- }
- const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);showBars($('languages'),entries);
- const total=Object.values(counts).reduce((sum,count)=>sum+count,0);const note=document.createElement('p');note.className='desc';note.textContent=`${total} eligible public, non-fork repositories with a detected primary language${koiSnapshot?' · exact upstream koi snapshot':' · owned-repository fallback'}.`;$('languages').append(note);
- const pigmentGroups=Object.fromEntries(KOI_PIGMENTS.map(p=>[p.id,{...p,count:0,languages:[]} ]));
- const eligibleTotal=total||1;
- for(const [language,count] of Object.entries(counts)){
-   const color=Object.prototype.hasOwnProperty.call(githubColors,language)?githubColors[language]:(FALLBACK_LANGUAGE_COLORS[language]||null);
-   const pigmentId=selectKoiPigment(color);const group=pigmentGroups[pigmentId];group.count+=count;group.languages.push({name:language,count,color});
- }
- const ordered=KOI_PIGMENTS.map(p=>pigmentGroups[p.id]);
- const palette=$('koi-palette');palette.replaceChildren();
- if(!total){palette.textContent='No public repository language data is available yet.';$('koi-hover-swatches').textContent='No language data yet.';return;}
- for(const group of ordered){
+ const data=koiSnapshot,languages=Array.isArray(data?.languages)?data.languages:[];
+ const chart=$('languages'),palette=$('koi-palette'),hover=$('koi-hover-swatches');
+ chart.replaceChildren();palette.replaceChildren();hover.replaceChildren();
+ if(!languages.length){chart.textContent='Full language-byte data is not available yet. Run the Generate koi workflow.';palette.textContent='Waiting for the full language-colored koi snapshot.';hover.textContent='Language data not published yet.';return;}
+ const totalBytes=languages.reduce((sum,item)=>sum+Math.max(0,Number(item.bytes)||0),0);
+ const maxBytes=Math.max(1,...languages.map(item=>Number(item.bytes)||0));
+ const repoCount=Math.max(0,Number(data.publicOwnedRepositories)||0);
+ const note=document.createElement('p');note.className='desc language-note';note.textContent=repoCount.toLocaleString()+' public repositories owned by @'+USER+' · '+languages.length+' languages · includes forks and archived repositories · weighted by source bytes.';chart.append(note);
+ for(const language of languages){
+   const bytes=Math.max(0,Number(language.bytes)||0),color=language.color||'#8294a7',share=totalBytes?bytes/totalBytes:0;
+   const row=document.createElement('div');row.className='barrow';
+   const label=document.createElement('span');label.textContent=language.name;
+   const track=document.createElement('div');track.className='track';
+   const fill=document.createElement('div');fill.className='fill';fill.style.width=Math.max(bytes?1:0,bytes/maxBytes*100)+'%';fill.style.background=color;track.append(fill);
+   const count=document.createElement('strong');count.textContent=formatBytes(bytes);row.append(label,track,count);row.title=language.name+' · '+formatBytes(bytes)+' · '+(share*100).toFixed(2)+'% · '+(Number(language.repositories)||0)+' repositories';chart.append(row);
    const card=document.createElement('article');card.className='pigment-card';
    const head=document.createElement('div');head.className='pigment-card-head';
-   const swatch=document.createElement('span');swatch.className='pigment-swatch';swatch.style.background=group.color;
-   const name=document.createElement('strong');name.textContent=group.name;
-   const tone=document.createElement('span');tone.className='pigment-tone';tone.textContent=group.tone;
-   const pct=document.createElement('b');pct.className='pigment-share';pct.textContent=(group.count/eligibleTotal*100).toFixed(1)+'%';
+   const swatch=document.createElement('span');swatch.className='pigment-swatch';swatch.style.background=color;
+   const name=document.createElement('strong');name.textContent=language.name;
+   const tone=document.createElement('span');tone.className='pigment-tone';tone.textContent=(Number(language.repositories)||0)+' repos';
+   const pct=document.createElement('b');pct.className='pigment-share';pct.textContent=(share*100).toFixed(1)+'%';
    head.append(swatch,name,tone,pct);
-   const hex=document.createElement('code');hex.className='pigment-hex';hex.textContent=group.color.toUpperCase();
-   const bar=document.createElement('div');bar.className='pigment-share-track';const fill=document.createElement('i');fill.style.width=(group.count/eligibleTotal*100)+'%';fill.style.background=group.color;bar.append(fill);
-   const languageList=document.createElement('div');languageList.className='pigment-languages';
-   if(group.languages.length){group.languages.sort((a,b)=>b.count-a.count);for(const language of group.languages){const item=document.createElement('span');item.className='pigment-language';const dot=document.createElement('i');dot.style.background=language.color||'#8294a7';const label=document.createElement('span');label.textContent=language.name;item.append(dot,label);item.title=`${language.name}: ${language.count} repositories · GitHub color ${language.color||'not assigned'}`;languageList.append(item);}}
-   else{const empty=document.createElement('span');empty.className='pigment-empty';empty.textContent='No languages in this pigment';languageList.append(empty);}
-   card.append(head,hex,bar,languageList);palette.append(card);
+   const hex=document.createElement('code');hex.className='pigment-hex';hex.textContent=color.toUpperCase()+' · '+formatBytes(bytes);
+   const bar=document.createElement('div');bar.className='pigment-share-track';const barFill=document.createElement('i');barFill.style.width=(share*100)+'%';barFill.style.background=color;bar.append(barFill);
+   const detail=document.createElement('div');detail.className='pigment-languages';
+   const source=document.createElement('span');source.className='pigment-language';const dot=document.createElement('i');dot.style.background=color;const labelText=document.createElement('span');labelText.textContent=language.colorSource||'GitHub language colour';source.append(dot,labelText);detail.append(source);
+   card.append(head,hex,bar,detail);card.title=language.name+' · '+(share*100).toFixed(2)+'% of measured source bytes';palette.append(card);
+   const hoverItem=document.createElement('div');hoverItem.className='koi-hover-item';const hoverDot=document.createElement('i');hoverDot.style.background=color;const hoverLabel=document.createElement('span');hoverLabel.textContent=language.name;const hoverValue=document.createElement('b');hoverValue.textContent=color.toUpperCase()+' · '+(share*100).toFixed(1)+'%';hoverItem.append(hoverDot,hoverLabel,hoverValue);hoverItem.title=language.name+': '+formatBytes(bytes)+' across '+(Number(language.repositories)||0)+' repositories';hover.append(hoverItem);
  }
- const hover=$('koi-hover-swatches');hover.replaceChildren();for(const group of ordered){const item=document.createElement('div');item.className='koi-hover-item';const dot=document.createElement('i');dot.style.background=group.color;const label=document.createElement('span');label.textContent=group.name;const value=document.createElement('b');value.textContent=group.color.toUpperCase()+' · '+(group.count/eligibleTotal*100).toFixed(0)+'%';item.append(dot,label,value);item.title=`${group.name} (${group.tone}): ${group.languages.map(x=>x.name).join(', ')||'no languages'} · ${group.count} repositories`;hover.append(item);}
- $('koi').title='Your Git Koi · '+ordered.map(g=>`${g.name} ${g.color.toUpperCase()} ${Math.round(g.count/eligibleTotal*100)}%`).join(' · ');
+ $('koi').title='Your language-colored Git Koi · '+languages.map(item=>item.name+' '+item.color).join(' · ');
 }
 async function refresh() {
   $('status').textContent = 'Updating public data…';

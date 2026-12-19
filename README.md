@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" width="100%" alt="GitHub Koi Dashboard: an interactive GitHub portfolio aquarium" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=3200&pause=900&color=36C5E8&center=true&vCenter=true&multiline=false&width=720&lines=Your+GitHub+activity%2C+brought+to+life+as+a+koi+%F0%9F%90%9F;Languages+become+pigments.+Contributions+become+growth.;Static+GitHub+Pages+%C2%B7+no+server+%C2%B7+no+API+keys" alt="Typing SVG" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=3200&pause=900&color=36C5E8&center=true&vCenter=true&multiline=false&width=720&lines=Your+GitHub+activity%2C+brought+to+life+as+a+koi+%F0%9F%90%9F;Languages+become+scales.+Contributions+become+growth.;Static+GitHub+Pages+%C2%B7+no+server+%C2%B7+no+API+keys" alt="Typing SVG" /></a>
 
 
 <h3 align="center">🐟 My GitHub Koi</h3>
@@ -68,7 +68,7 @@
 You can drag the fish, turn on cursor following, let it swim freely in random directions, watch for the occasional jump and splash, switch aquarium themes and explore your contribution history.
 
 > [!NOTE]
-> The upstream Git Koi renderer picks the koi's pigments from GitHub language colours, shapes and grows its body from contribution totals, adds markings from streaks and chooses its swimming behaviour from recent activity. This dashboard adds autonomous aquarium movement, a five-pigment legend that follows the Asagi palette, a live growth meter and a full contribution panel.
+> The upstream Git Koi renderer picks the koi's pigments from GitHub language colours, shapes and grows its body from contribution totals, adds markings from streaks and chooses its swimming behaviour from recent activity. The aquarium uses a separate renderer: every detected language keeps its own GitHub Linguist colour, scale coverage follows source-code byte shares, and lifetime contributions grow the body. The original upstream Asagi GIF remains intact for profile READMEs.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -79,10 +79,11 @@ You can drag the fish, turn on cursor following, let it swim freely in random di
 <td width="50%" valign="top">
 
 ### 🌊 Aquarium
-- 🐟 Original animated Asagi koi from the upstream Git Koi action
+- 🐟 Separate animated dashboard koi with individual language-colored scales
+- 🧬 Original upstream Asagi GIF is preserved for profile READMEs
 - 🫧 Drag-and-drop and **cursor-follow** controls
 - 🐠 Autonomous swimming with random turns and occasional jump/splash moments
-- 📏 Fish size grows with lifetime contributions; manual zoom (65–135%) still available
+- 📏 Body shape and display size grow with lifetime contributions; manual zoom (65–135%) remains available
 - 🎨 Four themes: **Classic**, **Arctic**, **Neon**, **Sunset**
 - 📱 Mobile-friendly layout
 
@@ -93,8 +94,8 @@ You can drag the fish, turn on cursor following, let it swim freely in random di
 - 📈 Contribution pulse: lifetime, 365-day, 30-day and 7-day totals
 - 🔥 Current streak, best day and latest active days
 - 🟩 Full-year contribution calendar with scrollable history
-- 🧩 Public event totals and event-type breakdown
-- 💻 Repository primary-language breakdown
+- 🧩 Lifetime commits, issues, pull requests, reviews, repository creations and unclassified calendar totals
+- 💻 Every detected language across all public owned repositories, weighted by code bytes
 - 🕒 Event weekday and time-of-day distributions
 
 </td>
@@ -102,11 +103,11 @@ You can drag the fish, turn on cursor following, let it swim freely in random di
 <tr>
 <td width="50%" valign="top">
 
-### 🎨 Koi pigments
-- Five evenly spaced Asagi pigment keys
-- GitHub language-colour mapping with repository shares
+### 🎨 Language scales
+- Every detected language receives its own GitHub Linguist colour
+- Scale proportions are weighted by measured source-code bytes
 - Hover legend directly on the fish
-- Visible growth meter based on the upstream growth curve
+- Languages without an official colour receive a stable, distinct fallback
 
 </td>
 <td width="50%" valign="top">
@@ -115,7 +116,7 @@ You can drag the fish, turn on cursor following, let it swim freely in random di
 - 🔄 Daily koi regeneration via GitHub Actions
 - 🚀 Automatic Pages redeploy after each new koi
 - 🌐 No server, no database, no embedded API key
-- 🔒 Only a sanitized `koi-data.json` snapshot is published
+- 🔒 Only a sanitized `evolution.json` summary is published; no repository names, IDs or tokens are exposed
 
 </td>
 </tr>
@@ -135,7 +136,7 @@ sequenceDiagram
     participant Dev as 🧑‍💻 You
     participant GH as GitHub
     participant KA as ⚙️ Generate koi (koi.yml)
-    participant PY as 🐍 prepare-dashboard-koi.py
+    participant PY as 🐍 generate_evolution.py
     participant PA as 🚀 Deploy GitHub Pages (pages.yml)
     participant Site as 🌊 Aquarium (index.html)
 
@@ -143,8 +144,8 @@ sequenceDiagram
     Note over KA: Daily at 00:20 UTC (5:50 AM IST)<br/>or manual "Run workflow"
     KA->>GH: yalongwastaken/git-koi@v1 (body: asagi)
     GH-->>KA: koi/koi.gif + upstream snapshot
-    KA->>PY: Center frames, sanitize snapshot
-    PY-->>KA: koi/koi-dashboard.gif + koi/koi-data.json
+    KA->>PY: Query all public owned repositories and contribution history
+    PY-->>KA: koi/koi-dashboard.gif + koi/evolution.json
     KA->>GH: Commit generated koi assets to main
     GH->>PA: workflow_run (on success)
     PA->>Site: Upload repo root & deploy
@@ -159,11 +160,11 @@ flowchart LR
     subgraph Data["📥 Your public GitHub data"]
         L[Repository languages]
         C[Contribution totals]
-        S[Streaks]
+        S[Recent contribution activity]
         R[Recent activity]
     end
-    subgraph Koi["🐟 Asagi koi"]
-        P[🎨 Pigments]
+    subgraph Koi["🐟 Dashboard koi"]
+        P[🎨 Exact language-colored scales]
         G[📏 Body size & growth]
         M[✨ Markings]
         W[🌊 Swimming behaviour]
@@ -185,15 +186,15 @@ flowchart LR
 flowchart TB
     subgraph Actions["⚙️ GitHub Actions"]
         K1[koi.yml<br/>Generate koi]
-        K2[prepare-dashboard-koi.py<br/>Pillow]
+        K2[generate_evolution.py<br/>GraphQL + Pillow]
         P1[pages.yml<br/>Deploy GitHub Pages]
         K1 --> K2 --> P1
     end
 
     subgraph Repo["📦 Repository (main)"]
         A1[koi/koi.gif<br/>original, for READMEs]
-        A2[koi/koi-dashboard.gif<br/>centered, for aquarium]
-        A3[koi/koi-data.json<br/>sanitized snapshot]
+        A2[koi/koi-dashboard.gif<br/>language-colored aquarium koi]
+        A3[koi/evolution.json<br/>sanitized language and contribution data]
         CFG[config.js]
         IDX[index.html]
     end
@@ -204,20 +205,21 @@ flowchart TB
     end
 
     subgraph APIs["☁️ Public data sources"]
-        E1[GitHub REST API<br/>users · events · repos]
-        E2[Contributions API<br/>jogruber]
-        E3[Linguist colours<br/>ozh/github-colors]
+        E1[GitHub REST API<br/>recent public events]
+        E2[GitHub GraphQL API<br/>contribution categories + calendar]
+        E3[GitHub GraphQL API<br/>all owned public repo language bytes]
     end
 
-    K2 --> A1 & A2 & A3
+    K1 --> A1
+    K2 --> A2 & A3
     P1 -->|static deploy| Browser
     A2 --> UI
     A3 --> UI
     CFG --> UI & ST
     IDX --> UI & ST
     E1 --> ST
-    E2 --> ST
-    E3 --> UI
+    E2 --> K2 & ST
+    E3 --> K2 & ST
 
     style Actions fill:#0d2c40,stroke:#36c5e8,color:#e8f8ff
     style Repo fill:#13293d,stroke:#7fe7ff,color:#e8f8ff
@@ -249,12 +251,12 @@ stateDiagram-v2
 | --- | --- | --- |
 | 🖥️ Frontend | ![HTML5](https://img.shields.io/badge/-HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/-CSS3-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JavaScript-F7DF1E?logo=javascript&logoColor=black) | Single-page aquarium, charts and calendar in plain HTML/CSS/JS (no framework, no bundler) |
 | ⚙️ Configuration | `config.js` | Public profile values: username, display name, LinkedIn |
-| 🐟 Koi generator | [Git Koi Action](https://github.com/yalongwastaken/git-koi) | Generates the original animated Asagi koi GIF |
-| 🐍 Asset prep | ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) ![Pillow](https://img.shields.io/badge/-Pillow-3572A5) | Centers GIF frames and writes the sanitized `koi-data.json` |
+| 🐟 Profile koi | [Git Koi Action](https://github.com/yalongwastaken/git-koi) | Preserves the original Asagi GIF for profile READMEs |
+| 🐠 Dashboard koi | Python + Pillow | Renders every language as its own colored scales and grows the body from lifetime contributions |
 | 🔄 Automation | ![Actions](https://img.shields.io/badge/-GitHub_Actions-2088FF?logo=githubactions&logoColor=white) | Daily koi regeneration (`koi.yml`) and Pages deploys (`pages.yml`) |
 | 🚀 Hosting | ![Pages](https://img.shields.io/badge/-GitHub_Pages-222222?logo=githubpages&logoColor=white) | Static hosting, no server or database |
-| 📡 Data | GitHub REST API · Contributions API · Linguist colours | Events, repositories, contribution history and language colours |
-| 🧪 Testing | `unittest` | Offline renderer checks for the experimental evolution koi |
+| 📡 Data | GitHub GraphQL + GitHub REST API | Contribution categories, calendar history, public repository language bytes and recent events |
+| 🧪 Testing | `unittest` | Offline checks for all-language coverage, exact color rendering and growth geometry |
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -308,30 +310,19 @@ http://localhost:8000/
 > [!IMPORTANT]
 > Open the page through the server, not by double-clicking `index.html`. Browsers block `fetch()` for `file://` pages, so the koi data and stats would not load.
 
-The aquarium uses `koi/koi-dashboard.gif`. Until the **Generate koi** workflow has run once, the colour key falls back to public repository data.
+The aquarium uses `koi/koi-dashboard.gif` and reads the matching `koi/evolution.json`. Run **Actions → Generate koi** to refresh both. The original `koi/koi.gif` remains separate for your profile README.
 
 ### 4️⃣ (Optional) Inspect the GIF prep script
 
-The prep script runs inside the **Generate koi** workflow, because it needs the snapshot that the Git Koi Action collects. To see its options locally:
-
-```bash
-pip install Pillow
-python scripts/prepare-dashboard-koi.py --help
-# In CI it runs as:
-# python scripts/prepare-dashboard-koi.py --snapshot "$RUNNER_TEMP/koi-snapshot.json"
-```
-
-### 5️⃣ (Optional) Run the evolution renderer tests
-
-`scripts/generate_evolution.py` is an experimental, independent Pillow koi renderer (see [`EVOLUTION-UPGRADE.md`](EVOLUTION-UPGRADE.md)). It is **not** used by the default workflow.
+### 4️⃣ (Optional) Run the renderer tests
 
 ```bash
 pip install Pillow
 python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-> [!WARNING]
-> `python scripts/generate_evolution.py --fixture` is for offline design checks only. Delete any fixture output before committing so fake data never reaches your live koi.
+> [!TIP]
+> `python scripts/generate_evolution.py --fixture` writes only `koi/koi-fixture.gif` and `koi/evolution-fixture.json`; it never overwrites the live dashboard or profile koi. Do not publish fixture files.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -350,7 +341,7 @@ flowchart LR
 1. **Create the repository.** Use a **public** repository; the recommended name is `Koi-Dashboard`. Forking works too.
 2. **Personalize.** Update [`config.js`](config.js) with your GitHub username (see [Configuration](#-configuration)), and edit any headings in `index.html` if you like.
 3. **Allow workflows.** Go to **Settings → Actions → General**. Allow actions to run and, under **Workflow permissions**, choose **Read and write permissions** so the koi workflow can commit its GIFs.
-4. **Generate the koi.** Open **Actions → Generate koi → Run workflow**. This creates or refreshes `koi/koi.gif`, the centered `koi/koi-dashboard.gif` and the matching `koi/koi-data.json`.
+4. **Generate the koi.** Open **Actions → Generate koi → Run workflow**. This refreshes the original profile GIF, the exact-language-color dashboard GIF and the matching sanitized `koi/evolution.json`. The workflow tests the renderer before generating production assets.
 5. **Enable Pages.** In **Settings → Pages → Build and deployment**, choose **Source: GitHub Actions**. Don't use "Deploy from a branch" as well.
 6. **Visit your site** once **Deploy GitHub Pages** succeeds:
 
@@ -429,7 +420,7 @@ window.KOI_CONFIG = {
 | 🔄 **Refresh activity** | Fetches the latest public events and repositories again |
 | 🎨 Theme selector | Classic · Arctic · Neon · Sunset |
 | 📏 Zoom slider | Scale the koi from 65% to 135% |
-| 🖱️ Hover the koi | Shows the pigment legend with language colours |
+| 🖱️ Hover the koi | Shows every detected language, its exact colour and byte share |
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -462,16 +453,15 @@ Koi-Dashboard/
 │   └── ACCESSIBILITY.md            # Accessibility notes
 ├── koi/
 │   ├── koi.gif                     # Original Git Koi animation (profile READMEs)
-│   ├── koi-dashboard.gif           # Centered animation for the aquarium
-│   ├── koi-data.json               # Sanitized language shares + contribution total
-│   └── evolution.json              # Output of the experimental evolution renderer
+│   ├── koi-dashboard.gif           # Exact-language-color animated aquarium koi
+│   └── evolution.json              # Sanitized language bytes + contribution categories
 ├── scripts/
-│   ├── prepare-dashboard-koi.py    # Centers the upstream GIF, writes koi-data.json
-│   ├── generate_evolution.py       # Experimental Pillow koi renderer
+│   ├── prepare-dashboard-koi.py    # Legacy upstream GIF/snapshot helper
+│   ├── generate_evolution.py       # Production GraphQL + Pillow dashboard renderer
 │   └── test_evolution.py           # Unit tests for the renderer
 ├── config.js                       # Public profile configuration
 ├── index.html                      # Aquarium, contribution data and charts
-├── EVOLUTION-UPGRADE.md            # Notes on the experimental evolution koi
+├── EVOLUTION-UPGRADE.md            # Data coverage and renderer architecture
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 ├── THIRD_PARTY.md
@@ -485,13 +475,13 @@ Koi-Dashboard/
 
 | Area | Source | Important note |
 | --- | --- | --- |
-| 🐟 Koi animation | [Git Koi Action](https://github.com/yalongwastaken/git-koi) | Language colours set pigments, contributions set growth, streaks add markings, recent activity informs the swim |
+| 🐟 Profile koi | [Git Koi Action](https://github.com/yalongwastaken/git-koi) | Original Asagi GIF retained separately for the profile README |
 | 🟩 Contributions | [Public contributions API](https://github.com/jogruber/github-contributions-api) | Third-party service; may be delayed, cached or unavailable |
 | 📈 Events & insights | [GitHub Events REST API](https://docs.github.com/en/rest/activity/events) | Public events only, up to the latest 100; not complete contribution totals |
-| 🎨 Pigment legend | [GitHub Linguist colours](https://github.com/ozh/github-colors) + public repo metadata | Colours grouped into the koi pigments; percentages are repository shares, not pixel counts |
-| 💻 Languages | [GitHub Repositories REST API](https://docs.github.com/en/rest/repos/repos) | Count of non-fork repositories by primary language, not code volume |
+| 🎨 Language scales | GitHub GraphQL language metadata | Every detected language keeps its own Linguist colour; scale shares are weighted by code bytes |
+| 💻 Languages | GitHub GraphQL repository language connections | All public repositories owned by the account, including forks and archived repositories; private repository code is excluded |
 
-The contribution summary and calendar share one public feed. Event metrics are separate, because GitHub contributions can include activity the public events endpoint doesn't show. The time-of-day and weekday charts show **event times, not actual coding hours**. No GitHub token is embedded in the browser; API rate limits and third-party availability apply.
+The contribution summary and category breakdown come from the workflow's GitHub GraphQL snapshot. The calendar's day-by-day visualization still uses the public jogruber feed and may be delayed or unavailable. Recent event metrics are separate because the Events API is not a complete contribution ledger. The time-of-day and weekday charts show **event times, not actual coding hours**. No GitHub token is embedded in the browser; the workflow uses its built-in token server-side.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -500,7 +490,7 @@ The contribution summary and calendar share one public feed. Event metrics are s
 <details>
 <summary><b>🐟 The fish is missing</b></summary>
 
-The **Generate koi** workflow hasn't produced `koi/koi.gif` and `koi/koi-dashboard.gif` yet, or its commit didn't reach `main`. Run it manually once. If the push fails, check **Settings → Actions → General → Workflow permissions** and any branch protection rules.
+The **Generate koi** workflow hasn't produced `koi/koi.gif`, `koi/koi-dashboard.gif` and `koi/evolution.json` yet, or its commit didn't reach `main`. Run it manually once and check the renderer-test step. If the push fails, check **Settings → Actions → General → Workflow permissions** and any branch protection rules.
 
 </details>
 
