@@ -181,6 +181,7 @@ def collect_contribution_history(now):
         raise RuntimeError("GitHub returned no contribution calendar days")
 
     total = sum(daily_counts.values())
+    category_totals["other"] = max(0, total - sum(category_totals.values()) - restricted_total)
     today = now.date()
     cutoff_365 = (today - dt.timedelta(days=364)).isoformat()
     cutoff_30 = (today - dt.timedelta(days=29)).isoformat()
