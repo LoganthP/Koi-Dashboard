@@ -68,7 +68,7 @@
 You can drag the fish, turn on cursor following, let it swim freely in random directions, watch for the occasional jump and splash, switch aquarium themes and explore your contribution history.
 
 > [!NOTE]
-> The upstream Git Koi renderer picks the koi's pigments from GitHub language colours, shapes and grows its body from contribution totals, adds markings from streaks and chooses its swimming behaviour from recent activity. The aquarium uses a separate renderer: every detected language keeps its own GitHub Linguist colour, scale coverage follows source-code byte shares, and lifetime contributions grow the body. The original upstream Asagi GIF remains intact for profile READMEs.
+> The original upstream Asagi animation is the aquarium fish. Its artwork, silhouette, proportions, fins, tail, face and frame-by-frame movement are preserved. The workflow only recolors existing body-scale pixels with GitHub Linguist colours; lifetime contributions control the displayed size of that same fish. No replacement fish is drawn.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -79,11 +79,11 @@ You can drag the fish, turn on cursor following, let it swim freely in random di
 <td width="50%" valign="top">
 
 ### 🌊 Aquarium
-- 🐟 Separate animated dashboard koi with individual language-colored scales
-- 🧬 Original upstream Asagi GIF is preserved for profile READMEs
+- 🐟 The original animated Asagi koi remains the only fish in the aquarium
+- 🎨 Only its existing body-scale pixels are recolored using every detected GitHub language colour
 - 🫧 Drag-and-drop and **cursor-follow** controls
 - 🐠 Autonomous swimming with random turns and occasional jump/splash moments
-- 📏 Body shape and display size grow with lifetime contributions; manual zoom (65–135%) remains available
+- 📏 The original fish grows uniformly on screen with lifetime contributions; its anatomy and proportions never change
 - 🎨 Four themes: **Classic**, **Arctic**, **Neon**, **Sunset**
 - 📱 Mobile-friendly layout
 
@@ -137,6 +137,7 @@ sequenceDiagram
     participant GH as GitHub
     participant KA as ⚙️ Generate koi (koi.yml)
     participant PY as 🐍 generate_evolution.py
+    participant PC as 🎨 prepare-dashboard-koi.py
     participant PA as 🚀 Deploy GitHub Pages (pages.yml)
     participant Site as 🌊 Aquarium (index.html)
 
@@ -145,7 +146,9 @@ sequenceDiagram
     KA->>GH: yalongwastaken/git-koi@v1 (body: asagi)
     GH-->>KA: koi/koi.gif + upstream snapshot
     KA->>PY: Query all public owned repositories and contribution history
-    PY-->>KA: koi/koi-dashboard.gif + koi/evolution.json
+    PY-->>KA: koi/evolution.json
+    KA->>PC: Recolor existing scale pixels in original koi/koi.gif
+    PC-->>KA: koi/koi-dashboard.gif; same original frames and silhouette
     KA->>GH: Commit generated koi assets to main
     GH->>PA: workflow_run (on success)
     PA->>Site: Upload repo root & deploy
@@ -186,14 +189,15 @@ flowchart LR
 flowchart TB
     subgraph Actions["⚙️ GitHub Actions"]
         K1[koi.yml<br/>Generate koi]
-        K2[generate_evolution.py<br/>GraphQL + Pillow]
+        K2[generate_evolution.py<br/>GraphQL data only]
+        K3[prepare-dashboard-koi.py<br/>Pillow scale recoloring]
         P1[pages.yml<br/>Deploy GitHub Pages]
-        K1 --> K2 --> P1
+        K1 --> K2 --> K3 --> P1
     end
 
     subgraph Repo["📦 Repository (main)"]
         A1[koi/koi.gif<br/>original, for READMEs]
-        A2[koi/koi-dashboard.gif<br/>language-colored aquarium koi]
+        A2[koi/koi-dashboard.gif<br/>original Asagi frames + recolored scales]
         A3[koi/evolution.json<br/>sanitized language and contribution data]
         CFG[config.js]
         IDX[index.html]
@@ -211,7 +215,8 @@ flowchart TB
     end
 
     K1 --> A1
-    K2 --> A2 & A3
+    K2 --> A3
+    K3 --> A2
     P1 -->|static deploy| Browser
     A2 --> UI
     A3 --> UI
@@ -252,11 +257,11 @@ stateDiagram-v2
 | 🖥️ Frontend | ![HTML5](https://img.shields.io/badge/-HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/-CSS3-1572B6?logo=css3&logoColor=white) ![JS](https://img.shields.io/badge/-JavaScript-F7DF1E?logo=javascript&logoColor=black) | Single-page aquarium, charts and calendar in plain HTML/CSS/JS (no framework, no bundler) |
 | ⚙️ Configuration | `config.js` | Public profile values: username, display name, LinkedIn |
 | 🐟 Profile koi | [Git Koi Action](https://github.com/yalongwastaken/git-koi) | Preserves the original Asagi GIF for profile READMEs |
-| 🐠 Dashboard koi | Python + Pillow | Renders every language as its own colored scales and grows the body from lifetime contributions |
+| 🎨 Scale recoloring | Python + Pillow | Recolors only existing body-scale pixels in the original Asagi GIF; no fish is redrawn |
 | 🔄 Automation | ![Actions](https://img.shields.io/badge/-GitHub_Actions-2088FF?logo=githubactions&logoColor=white) | Daily koi regeneration (`koi.yml`) and Pages deploys (`pages.yml`) |
 | 🚀 Hosting | ![Pages](https://img.shields.io/badge/-GitHub_Pages-222222?logo=githubpages&logoColor=white) | Static hosting, no server or database |
 | 📡 Data | GitHub GraphQL + GitHub REST API | Contribution categories, calendar history, public repository language bytes and recent events |
-| 🧪 Testing | `unittest` | Offline checks for all-language coverage, exact color rendering and growth geometry |
+| 🧪 Testing | `unittest` | Offline checks for language coverage, scale tinting, unchanged silhouette and original pixel scale |
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -310,7 +315,7 @@ http://localhost:8000/
 > [!IMPORTANT]
 > Open the page through the server, not by double-clicking `index.html`. Browsers block `fetch()` for `file://` pages, so the koi data and stats would not load.
 
-The aquarium uses `koi/koi-dashboard.gif` and reads the matching `koi/evolution.json`. Run **Actions → Generate koi** to refresh both. The original `koi/koi.gif` remains separate for your profile README.
+The aquarium uses `koi/koi-dashboard.gif` and reads `koi/evolution.json`. Run **Actions → Generate koi** to recolor the original `koi/koi.gif` without changing its structure. The original `koi/koi.gif` remains unchanged for your profile README.
 
 ### 4️⃣ (Optional) Inspect the GIF prep script
 
@@ -322,7 +327,7 @@ python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 > [!TIP]
-> `python scripts/generate_evolution.py --fixture` writes only `koi/koi-fixture.gif` and `koi/evolution-fixture.json`; it never overwrites the live dashboard or profile koi. Do not publish fixture files.
+> `python scripts/generate_evolution.py --fixture` writes only `koi/evolution-fixture.json`; it does not generate or replace any fish artwork.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -453,12 +458,12 @@ Koi-Dashboard/
 │   └── ACCESSIBILITY.md            # Accessibility notes
 ├── koi/
 │   ├── koi.gif                     # Original Git Koi animation (profile READMEs)
-│   ├── koi-dashboard.gif           # Exact-language-color animated aquarium koi
+│   ├── koi-dashboard.gif           # Original Asagi animation with recolored body scales
 │   └── evolution.json              # Sanitized language bytes + contribution categories
 ├── scripts/
-│   ├── prepare-dashboard-koi.py    # Legacy upstream GIF/snapshot helper
-│   ├── generate_evolution.py       # Production GraphQL + Pillow dashboard renderer
-│   └── test_evolution.py           # Unit tests for the renderer
+│   ├── generate_evolution.py       # Collects complete GitHub language/contribution data
+│   ├── prepare-dashboard-koi.py    # Recolors only existing scales in the original GIF
+│   └── test_evolution.py           # Data, scale-color and silhouette-preservation tests
 ├── config.js                       # Public profile configuration
 ├── index.html                      # Aquarium, contribution data and charts
 ├── EVOLUTION-UPGRADE.md            # Data coverage and renderer architecture
@@ -490,7 +495,7 @@ The contribution summary and category breakdown come from the workflow's GitHub 
 <details>
 <summary><b>🐟 The fish is missing</b></summary>
 
-The **Generate koi** workflow hasn't produced `koi/koi.gif`, `koi/koi-dashboard.gif` and `koi/evolution.json` yet, or its commit didn't reach `main`. Run it manually once and check the renderer-test step. If the push fails, check **Settings → Actions → General → Workflow permissions** and any branch protection rules.
+The **Generate koi** workflow hasn't produced `koi/koi.gif`, `koi/koi-dashboard.gif` and `koi/evolution.json` yet, or its commit didn't reach `main`. Run it manually once and check the scale-recoloring step. If the push fails, check **Settings → Actions → General → Workflow permissions** and any branch protection rules.
 
 </details>
 
