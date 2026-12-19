@@ -96,13 +96,13 @@ def _scale_cells(image: Image.Image) -> list[list[tuple[int, int]]]:
                     if (px - sx) ** 2 + (py - sy) ** 2 > radius_sq:
                         continue
                     red, green, blue, alpha = pixels[px, py]
-                    if alpha < 128 or max(red, green, blue) < 62:
+                    if alpha < 128 or max(red, green, blue) < 90:
                         continue
                     # The original orange/red fins and tail remain untouched.
                     if red > green * 1.42 and green < 160 and blue < 155:
                         continue
                     # Keep the original dark linework, eye details and outlines.
-                    if max(red, green, blue) - min(red, green, blue) < 8 and max(red, green, blue) < 100:
+                    if max(red, green, blue) - min(red, green, blue) < 8 and max(red, green, blue) < 125:
                         continue
                     patch.append((px, py))
 
