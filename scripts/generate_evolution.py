@@ -340,7 +340,7 @@ def scale_language_assignments(languages, scale_count):
 
     # Reserve one scale per language, then apportion the remaining scales by
     # largest remainder. This prevents small-but-real languages disappearing.
-    remaining = scale_count - len(languages)
+    remaining = scale_count - len(weights)
     ideals = [weight * remaining for weight in weights]
     extras = [int(math.floor(value)) for value in ideals]
     left = remaining - sum(extras)
