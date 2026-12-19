@@ -10,7 +10,6 @@ import argparse
 import colorsys
 import json
 import math
-import statistics
 from pathlib import Path
 from typing import Any
 
@@ -92,8 +91,6 @@ def _scale_cells(image: Image.Image) -> list[list[tuple[int, int]]]:
     ux, uy = math.cos(angle), math.sin(angle)
     # Standardize the direction: tail-to-head runs toward the upper-right.
     if ux < 0:
-        ux, uy = -ux, -uy
-    if uy > 0:
         ux, uy = -ux, -uy
     nx, ny = -uy, ux
 
