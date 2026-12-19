@@ -10,6 +10,7 @@ import argparse
 import colorsys
 import json
 import math
+import statistics
 from pathlib import Path
 from typing import Any
 
@@ -23,13 +24,10 @@ TARGET = ROOT / "koi" / "koi-dashboard.gif"
 STATS = ROOT / "koi" / "evolution.json"
 VIEWPORT = 320
 
-# The original Asagi artwork faces upper-right. These coordinates describe
-# only its existing body, after the same 320px centering crop used previously.
-# Tail, head/eyes, dorsal and pectoral fins are deliberately outside this mask.
-BODY_TAIL = (104.0, 190.0)
-BODY_HEAD = (263.0, 108.0)
-SCALE_PITCH = 4.6
-SCALE_RADIUS = 2.05
+# Scale cells are located from the original frame's non-orange body pixels,
+# using their principal axis. This adapts to small per-frame swimming motion.
+SCALE_PITCH = 4.8
+SCALE_RADIUS = 2.15
 
 
 def parse_color(value: str) -> tuple[int, int, int]:
@@ -61,55 +59,92 @@ def centered_frame(frame: Image.Image, viewport: int = VIEWPORT) -> Image.Image:
 
 
 def _scale_cells(image: Image.Image) -> list[list[tuple[int, int]]]:
-    """Locate existing scale-sized patches inside the original koi body."""
+    """Find scale-sized patches in the original body without drawing new geometry."""
     rgba = image.convert("RGBA")
     pixels = rgba.load()
     width, height = rgba.size
+    body_pixels: list[tuple[int, int, int, int]] = []
 
-    dx = BODY_HEAD[0] - BODY_TAIL[0]
-    dy = BODY_HEAD[1] - BODY_TAIL[1]
-    length = math.hypot(dx, dy)
-    ux, uy = dx / length, dy / length
+    for y in range(height):
+        for x in range(width):
+            red, green, blue, alpha = pixels[x, y]
+            if alpha < 128 or max(red, green, blue) < 90:
+                continue
+            # The source Asagi's orange/red fins and tail are not body scales.
+            if red > green * 1.35 and green < 175 and blue < 170:
+                continue
+            # Preserve dark linework, eye details and outlines.
+            if max(red, green, blue) - min(red, green, blue) < 8 and max(red, green, blue) < 125:
+                continue
+            body_pixels.append((x, y, red, green))
+
+    if len(body_pixels) < 80:
+        return []
+
+    # PCA finds the long axis of the original body from the actual artwork,
+    # rather than relying on a newly drawn or fixed-position fish template.
+    mean_x = sum(point[0] for point in body_pixels) / len(body_pixels)
+    mean_y = sum(point[1] for point in body_pixels) / len(body_pixels)
+    covariance_xx = sum((point[0] - mean_x) ** 2 for point in body_pixels) / len(body_pixels)
+    covariance_yy = sum((point[1] - mean_y) ** 2 for point in body_pixels) / len(body_pixels)
+    covariance_xy = sum((point[0] - mean_x) * (point[1] - mean_y) for point in body_pixels) / len(body_pixels)
+    angle = 0.5 * math.atan2(2 * covariance_xy, covariance_xx - covariance_yy)
+    ux, uy = math.cos(angle), math.sin(angle)
+    # Standardize the direction: tail-to-head runs toward the upper-right.
+    if ux < 0:
+        ux, uy = -ux, -uy
+    if uy > 0:
+        ux, uy = -ux, -uy
     nx, ny = -uy, ux
 
+    projected = []
+    for x, y, _red, _green in body_pixels:
+        rx, ry = x - mean_x, y - mean_y
+        along = rx * ux + ry * uy
+        across = rx * nx + ry * ny
+        projected.append((along, across, x, y))
+
+    min_along = min(point[0] for point in projected)
+    max_along = max(point[0] for point in projected)
+    if max_along - min_along < 45:
+        return []
+
+    def percentile(values: list[float], fraction: float) -> float:
+        ordered = sorted(values)
+        index = min(len(ordered) - 1, max(0, round((len(ordered) - 1) * fraction)))
+        return ordered[index]
+
     cells: list[list[tuple[int, int]]] = []
-    step_count = 34
-    for step in range(step_count):
-        t = 0.075 + step * 0.025
-        center_x = BODY_TAIL[0] + dx * t
-        center_y = BODY_TAIL[1] + dy * t
-        body_radius = 6.0 + 18.0 * math.sin(math.pi * t) ** 0.72
-        stagger = SCALE_PITCH / 2 if step % 2 else 0.0
-        row_limit = int((body_radius - 2.5) / SCALE_PITCH)
+    step_index = 0
+    along = min_along + 8.0
+    while along < max_along - 12.0:
+        strip = [point[1] for point in projected if abs(point[0] - along) <= 4.2]
+        if len(strip) >= 10:
+            low = percentile(strip, 0.10)
+            high = percentile(strip, 0.90)
+            center = (low + high) / 2
+            half_width = (high - low) / 2
+            row_limit = int((half_width - SCALE_RADIUS - 0.8) / SCALE_PITCH)
+            stagger = SCALE_PITCH / 2 if step_index % 2 else 0.0
 
-        for row in range(-row_limit, row_limit + 1):
-            offset = row * SCALE_PITCH + stagger
-            if abs(offset) > body_radius - 2.5:
-                continue
-            sx = center_x + nx * offset
-            sy = center_y + ny * offset
-            patch: list[tuple[int, int]] = []
-            radius_sq = SCALE_RADIUS * SCALE_RADIUS
+            for row in range(-row_limit, row_limit + 1):
+                across = center + row * SCALE_PITCH + stagger
+                if abs(across - center) > half_width - SCALE_RADIUS:
+                    continue
+                center_x = mean_x + ux * along + nx * across
+                center_y = mean_y + uy * along + ny * across
+                patch = [
+                    (x, y)
+                    for p_along, p_across, x, y in projected
+                    if (p_along - along) ** 2 + (p_across - across) ** 2 <= SCALE_RADIUS ** 2
+                ]
+                if len(patch) >= 4:
+                    cells.append(patch)
 
-            for py in range(max(0, math.floor(sy - SCALE_RADIUS)), min(height, math.ceil(sy + SCALE_RADIUS + 1))):
-                for px in range(max(0, math.floor(sx - SCALE_RADIUS)), min(width, math.ceil(sx + SCALE_RADIUS + 1))):
-                    if (px - sx) ** 2 + (py - sy) ** 2 > radius_sq:
-                        continue
-                    red, green, blue, alpha = pixels[px, py]
-                    if alpha < 128 or max(red, green, blue) < 90:
-                        continue
-                    # The original orange/red fins and tail remain untouched.
-                    if red > green * 1.42 and green < 160 and blue < 155:
-                        continue
-                    # Keep the original dark linework, eye details and outlines.
-                    if max(red, green, blue) - min(red, green, blue) < 8 and max(red, green, blue) < 125:
-                        continue
-                    patch.append((px, py))
+        step_index += 1
+        along += SCALE_PITCH
 
-            if len(patch) >= 4:
-                cells.append(patch)
-
-    # The same source pixel must never be assigned to two neighboring scales.
+    # A source pixel can belong to one scale only.
     occupied: set[tuple[int, int]] = set()
     unique_cells: list[list[tuple[int, int]]] = []
     for patch in cells:
@@ -118,7 +153,6 @@ def _scale_cells(image: Image.Image) -> list[list[tuple[int, int]]]:
             unique_cells.append(fresh)
             occupied.update(fresh)
     return unique_cells
-
 
 def _tint_pixel(original: tuple[int, int, int, int], target: tuple[int, int, int]) -> tuple[int, int, int, int]:
     red, green, blue, alpha = original
