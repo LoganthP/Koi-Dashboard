@@ -94,7 +94,7 @@ You can drag the fish, turn on cursor following, let it swim freely in random di
 - 📈 Contribution pulse: lifetime, 365-day, 30-day and 7-day totals
 - 🔥 Current streak, best day and latest active days
 - 🟩 Full-year contribution calendar with scrollable history
-- 🧩 Lifetime commits, issues, pull requests, reviews and repository-creation totals
+- 🧩 Lifetime commits, issues, pull requests, reviews, repository creations and unclassified calendar totals
 - 💻 Every detected language across all public owned repositories, weighted by code bytes
 - 🕒 Event weekday and time-of-day distributions
 
