@@ -166,16 +166,12 @@ flowchart LR
         S[Recent contribution activity]
         R[Recent activity]
     end
-    subgraph Koi["🐟 Dashboard koi"]
-        P[🎨 Exact language-colored scales]
-        G[📏 Body size & growth]
-        M[✨ Markings]
-        W[🌊 Swimming behaviour]
+    subgraph Koi["🐟 Original Asagi koi"]
+        P[🎨 Existing body scales receive language colours]
+        G[📏 Uniform display-size growth]
     end
     L --> P
     C --> G
-    S --> M
-    R --> W
 
     style Data fill:#0d2c40,stroke:#36c5e8,color:#e8f8ff
     style Koi fill:#3a2418,stroke:#ff8a4c,color:#fff3ea
@@ -411,7 +407,7 @@ window.KOI_CONFIG = {
 | `linkedin` | profile URL or `''` | LinkedIn link in the dashboard |
 
 > [!CAUTION]
-> The koi workflow draws the fish for the **repository owner**. Keep `username` the same as the repo owner, or change the `login:` input in `.github/workflows/koi.yml`. Never put tokens in `config.js`; it is served publicly.
+> The koi workflow recolors only existing scale pixels in the original Asagi fish for the **repository owner**. Keep `username` the same as the repo owner, or change the `login:` input in `.github/workflows/koi.yml`. Never put tokens in `config.js`; it is served publicly.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
