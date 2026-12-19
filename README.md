@@ -163,7 +163,7 @@ flowchart LR
         S[Recent contribution activity]
         R[Recent activity]
     end
-    subgraph Koi["🐟 Asagi koi"]
+    subgraph Koi["🐟 Dashboard koi"]
         P[🎨 Exact language-colored scales]
         G[📏 Body size & growth]
         M[✨ Markings]
@@ -314,26 +314,15 @@ The aquarium uses `koi/koi-dashboard.gif` and reads the matching `koi/evolution.
 
 ### 4️⃣ (Optional) Inspect the GIF prep script
 
-The prep script runs inside the **Generate koi** workflow, because it needs the snapshot that the Git Koi Action collects. To see its options locally:
-
-```bash
-pip install Pillow
-python scripts/prepare-dashboard-koi.py --help
-# In CI it runs as:
-# python scripts/prepare-dashboard-koi.py --snapshot "$RUNNER_TEMP/koi-snapshot.json"
-```
-
-### 5️⃣ (Optional) Run the evolution renderer tests
-
-`scripts/generate_evolution.py` is an experimental, independent Pillow koi renderer (see [`EVOLUTION-UPGRADE.md`](EVOLUTION-UPGRADE.md)). It is **not** used by the default workflow.
+### 4️⃣ (Optional) Run the renderer tests
 
 ```bash
 pip install Pillow
 python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-> [!WARNING]
-> `python scripts/generate_evolution.py --fixture` is for offline design checks only. Delete any fixture output before committing so fake data never reaches your live koi.
+> [!TIP]
+> `python scripts/generate_evolution.py --fixture` writes only `koi/koi-fixture.gif` and `koi/evolution-fixture.json`; it never overwrites the live dashboard or profile koi. Do not publish fixture files.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
