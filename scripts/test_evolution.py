@@ -13,6 +13,7 @@ from generate_evolution import (
     collect_repository_languages,
     generated_language_color,
     get_github_stats,
+    resolve_language_color,
     render,
     scale_language_assignments,
 )
@@ -92,6 +93,13 @@ class FishEvolutionTests(unittest.TestCase):
         self.assertEqual(len(assignments), 2)
         self.assertTrue(set(assignments).issubset({0, 1, 2}))
         self.assertIn(0, assignments)
+
+    def test_official_github_color_is_preserved_and_missing_colors_get_fallbacks(self):
+        official = resolve_language_color("C#", "#7355dd")
+        self.assertEqual(official, ("#7355DD", "GitHub Linguist"))
+        fallback = resolve_language_color("UnlistedLanguage", None)
+        self.assertEqual(fallback[1], "stable generated fallback")
+        self.assertRegex(fallback[0], r"^#[0-9A-F]{6}$")
 
     def test_unknown_language_gets_stable_valid_color(self):
         first = generated_language_color("AnUnlistedLanguage")
