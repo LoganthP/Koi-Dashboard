@@ -5,7 +5,6 @@ The upstream Git Koi Action still owns koi/koi.gif for the profile README.
 This renderer writes only koi/koi-dashboard.gif and koi/evolution.json.
 Every language returned by GitHub is retained and weighted by source bytes.
 """
-import colorsys
 import datetime as dt
 import hashlib
 import json
@@ -15,13 +14,10 @@ import pathlib
 import urllib.request
 from collections import Counter
 
-from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "koi"
-DASHBOARD_GIF = OUT / "koi-dashboard.gif"
 EVOLUTION_JSON = OUT / "evolution.json"
-FIXTURE_GIF = OUT / "koi-fixture.gif"
 FIXTURE_JSON = OUT / "evolution-fixture.json"
 USER = os.getenv("KOI_USERNAME", os.getenv("GITHUB_REPOSITORY_OWNER", "LoganthP"))
 TOKEN = os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
@@ -312,15 +308,6 @@ def get_github_stats():
     }
 
 
-def rgb(hex_color):
-    value = hex_color.lstrip("#")
-    return tuple(int(value[index:index + 2], 16) for index in (0, 2, 4))
-
-
-def shade(color, amount):
-    return tuple(max(0, min(255, round(channel * amount))) for channel in color)
-
-
 def scale_language_assignments(languages, scale_count):
     """Allocate every language at least one scale when the fish has enough pixels."""
     if not languages or scale_count <= 0:
@@ -362,132 +349,15 @@ def scale_language_assignments(languages, scale_count):
     return assignments
 
 
-def render(stats, phase):
-    """Draw a transparent, animated koi whose scales use every language color."""
-    image = Image.new("RGBA", (280, 190), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image, "RGBA")
-    growth = max(0.0, min(1.0, float(stats.get("growth", 0))))
-    length = int(94 + 120 * growth)
-    thickness = int(21 + 18 * growth)
-    center_x = 140 + int(math.sin(phase * 2 * math.pi) * 2)
-    center_y = 94 + int(math.sin(phase * 2 * math.pi) * 1.5)
-    tail_wave = int(math.sin(phase * 2 * math.pi) * 8)
-    x1 = center_x - length // 2
-    x2 = center_x + length // 2
-
-    fin_outline = (66, 54, 65, 245)
-    fin_color = (226, 112, 91, 238)
-    # Tail and paired fins are behind the body.
-    draw.polygon(
-        [(x1 + 9, center_y), (x1 - 29, center_y - 25 + tail_wave),
-         (x1 - 21, center_y + tail_wave), (x1 - 29, center_y + 25 + tail_wave)],
-        fill=fin_color, outline=fin_outline,
-    )
-    draw.polygon(
-        [(center_x - 24, center_y - thickness // 2 + 5),
-         (center_x - 48, center_y - thickness - 17),
-         (center_x + 1, center_y - thickness // 2 + 1)],
-        fill=(211, 121, 102, 228), outline=fin_outline,
-    )
-    draw.polygon(
-        [(center_x - 22, center_y + thickness // 2 - 4),
-         (center_x - 45, center_y + thickness + 17),
-         (center_x + 4, center_y + thickness // 2 - 1)],
-        fill=(211, 121, 102, 228), outline=fin_outline,
-    )
-
-    # A curved, tapered Asagi-inspired silhouette.
-    upper = []
-    lower = []
-    for step in range(25):
-        t = step / 24
-        x = x1 + 7 + t * (length - 14)
-        taper = 0.18 + 0.82 * math.sin(math.pi * t) ** 0.72
-        radius = thickness * taper
-        upper.append((round(x), round(center_y - radius)))
-        lower.append((round(x), round(center_y + radius)))
-    body = upper + list(reversed(lower))
-    draw.polygon(body, fill=(178, 198, 207, 255), outline=(31, 56, 73, 255), width=2)
-
-    # Place individual language-colored scales inside the body.
-    languages = stats.get("languages") or []
-    scale_positions = []
-    for x in range(x1 + 16, x2 - 12, 5):
-        t = (x - (x1 + 16)) / max(1, length - 28)
-        taper = max(0.16, math.sin(math.pi * t) ** 0.62)
-        radius = max(3, int((thickness - 5) * taper))
-        for y in range(center_y - radius, center_y + radius, 5):
-            scale_positions.append((x, y))
-
-    assignments = scale_language_assignments(languages, len(scale_positions))
-    for (x, y), language_index in zip(scale_positions, assignments):
-        language = languages[language_index]
-        base = rgb(language.get("color", "#9da6b8"))
-        dark = shade(base, 0.72)
-        light = tuple(min(255, round(channel + (255 - channel) * 0.26)) for channel in base)
-        draw.rectangle((x, y, x + 3, y + 3), fill=(*base, 250), outline=(*dark, 255))
-        draw.point((x, y), fill=(*light, 255))
-
-    # A restrained dorsal sheen keeps the Asagi identity visible between scales.
-    draw.line(
-        [(x1 + 20, center_y - thickness + 7),
-         (center_x, center_y - thickness + 3),
-         (x2 - 17, center_y - thickness + 9)],
-        fill=(238, 246, 242, 190), width=2,
-    )
-    draw.arc((x2 - 34, center_y - 13, x2 - 15, center_y + 13), 65, 292,
-             fill=(60, 83, 94, 230), width=2)
-
-    # Recent seven-day contribution markers: capped for legibility, never fabricated.
-    recent = max(0, int(stats.get("last7Contributions", 0)))
-    for index in range(min(12, recent)):
-        px = x1 + 22 + index * max(4, (length - 45) // 12)
-        peak = center_y - int((thickness - 6) * max(0.25, math.sin(math.pi * (px - x1) / max(1, length))))
-        draw.rectangle((px, peak, px + 3, peak + 3), fill=(255, 205, 105, 255))
-
-    # Face, eyes and whiskers.
-    draw.ellipse((x2 - 17, center_y - 9, x2 - 13, center_y - 5), fill=(17, 35, 48, 255))
-    draw.ellipse((x2 - 17, center_y + 5, x2 - 13, center_y + 9), fill=(17, 35, 48, 255))
-    draw.line((x2 - 5, center_y - 2, x2 + 3, center_y - 3), fill=(48, 69, 81, 255), width=2)
-    draw.line((x2 - 5, center_y + 2, x2 + 3, center_y + 3), fill=(48, 69, 81, 255), width=2)
-    draw.line((x2 - 4, center_y, x2 + 9, center_y - 7), fill=(45, 67, 78, 230), width=1)
-    draw.line((x2 - 4, center_y + 2, x2 + 8, center_y + 9), fill=(45, 67, 78, 230), width=1)
-
-    return image.resize((840, 570), Image.Resampling.NEAREST)
-
-
-def to_gif_frame(rgba):
-    """Reserve a dedicated palette index for transparent pixels."""
-    alpha = rgba.getchannel("A")
-    indexed = rgba.convert("RGB").quantize(colors=255, method=Image.Quantize.MEDIANCUT)
-    palette = indexed.getpalette() or []
-    palette = (palette + [0] * 768)[:768]
-    palette[765:768] = [255, 0, 255]
-    indexed.putpalette(palette)
-    transparent_mask = alpha.point(lambda value: 255 if value < 128 else 0)
-    indexed.paste(255, mask=transparent_mask)
-    return indexed
-
-
 def write_outputs(stats, fixture=False):
+    """Publish data only. The original koi artwork is recolored by prepare-dashboard-koi.py."""
     OUT.mkdir(exist_ok=True)
-    gif_path = FIXTURE_GIF if fixture else DASHBOARD_GIF
     json_path = FIXTURE_JSON if fixture else EVOLUTION_JSON
-    frames = [to_gif_frame(render(stats, index / 12)) for index in range(12)]
-    frames[0].save(
-        gif_path,
-        save_all=True,
-        append_images=frames[1:],
-        duration=130,
-        loop=0,
-        optimize=False,
-        transparency=255,
-        disposal=2,
-    )
     json_path.write_text(json.dumps(stats, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(
-        "Generated", gif_path, "from", stats["lifetimeContributions"],
-        "contributions and", stats["trackedLanguages"], "languages; original koi.gif was not changed.",
+        "Collected", stats["lifetimeContributions"], "lifetime contributions and",
+        stats["trackedLanguages"], "languages into", json_path,
+        "; no fish artwork was generated or replaced.",
     )
 
 
