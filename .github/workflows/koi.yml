@@ -9,6 +9,13 @@ on:
       - '.github/workflows/koi.yml'
       - 'scripts/generate_evolution.py'
       - 'scripts/test_evolution.py'
+      - 'index.html'
+  pull_request:
+    paths:
+      - '.github/workflows/koi.yml'
+      - 'scripts/generate_evolution.py'
+      - 'scripts/test_evolution.py'
+      - 'index.html'
 
 permissions:
   contents: write
@@ -18,7 +25,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install renderer dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Run offline renderer and data-coverage tests
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Check dashboard JavaScript syntax
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.S)
+          if not scripts or not scripts[-1].strip():
+              raise SystemExit("No inline dashboard script found")
+          Path("/tmp/koi-dashboard-inline.js").write_text(scripts[-1], encoding="utf-8")
+          PY
+          node --check /tmp/koi-dashboard-inline.js
+
   koi:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -32,8 +63,6 @@ jobs:
           output-dir: koi
       - name: Install renderer dependency
         run: python -m pip install --disable-pip-version-check Pillow
-      - name: Run offline renderer and data-coverage tests
-        run: python -m unittest discover -s scripts -p 'test_*.py'
       - name: Generate the language-colored dashboard koi
         env:
           GH_TOKEN: ${{ github.token }}
