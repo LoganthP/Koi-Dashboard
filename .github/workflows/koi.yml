@@ -15,6 +15,7 @@ on:
     paths:
       - '.github/workflows/koi.yml'
       - 'scripts/generate_evolution.py'
+      - 'scripts/prepare-dashboard-koi.py'
       - 'scripts/test_evolution.py'
       - 'index.html'
 
