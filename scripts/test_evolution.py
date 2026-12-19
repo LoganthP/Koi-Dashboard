@@ -140,7 +140,7 @@ class FishEvolutionTests(unittest.TestCase):
         self.assertEqual(stats["forkedRepositories"], 1)
         self.assertEqual(stats["archivedRepositories"], 1)
         self.assertEqual(stats["trackedLanguages"], 14)
-        self.assertEqual(stats["languages"][-1]["name"], "Language9")
+        self.assertEqual({item["name"] for item in stats["languages"]}, set(language_names))
         self.assertEqual(stats["contributionTypes"]["commits"], 11)
         self.assertEqual(stats["contributionTypes"]["issues"], 3)
         self.assertEqual(stats["contributionTypes"]["pullRequests"], 5)
