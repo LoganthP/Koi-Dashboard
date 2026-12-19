@@ -670,21 +670,15 @@ Pull requests that touch the scripts, workflow or `index.html` run the test job 
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
-## 🙏 Credits & License
-
-- Created by **[Loganth](https://github.com/LoganthP)**.
-- Special thanks to **[Anthony Yalong](https://github.com/yalongwastaken)** for [Git Koi](https://github.com/yalongwastaken/git-koi), which generates the original Asagi koi.
+## 📄 License
+- **[Anthony Yalong](https://github.com/yalongwastaken)** for [Git Koi](https://github.com/yalongwastaken/git-koi), which generates the original Asagi koi.
 - See [THIRD_PARTY.md](THIRD_PARTY.md) for dependencies and attribution.
 
 The dashboard code is available under the [MIT License](LICENSE). Upstream components keep their own licence terms.
 
 <div align="center">
 
-<br/>
-
-[![GitHub](https://img.shields.io/badge/GitHub-LoganthP-181717?style=for-the-badge&logo=github)](https://github.com/LoganthP)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Loganth_P-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/loganth-p-158667280/)
-
 <sub>If the koi made you smile, give the repo a ⭐ so it keeps growing 🐟</sub>
 
 </div>
+<img src="assets/divider.svg" width="100%" alt="" />
