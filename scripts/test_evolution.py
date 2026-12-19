@@ -89,7 +89,10 @@ class FishEvolutionTests(unittest.TestCase):
         ImageDraw.Draw(source).line((170, 340, 340, 170), fill=(230, 205, 130, 255), width=42)
         centered = centered_frame(source)
         self.assertEqual(centered.size, (320, 320))
-        self.assertEqual(centered.getchannel("A").getbbox()[2] - centered.getchannel("A").getbbox()[0], 170)
+        source_box = source.getchannel("A").getbbox()
+        centered_box = centered.getchannel("A").getbbox()
+        self.assertEqual(centered_box[2] - centered_box[0], source_box[2] - source_box[0])
+        self.assertEqual(centered_box[3] - centered_box[1], source_box[3] - source_box[1])
 
     def test_scale_allocation_includes_each_language_when_pixels_allow(self):
         languages = [
