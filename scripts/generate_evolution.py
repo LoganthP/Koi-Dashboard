@@ -54,7 +54,7 @@ QUERY = """query ($login: String!, $from: DateTime!, $to: DateTime!) {
       restrictedContributionsCount
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { date contributionCount } }
+        weeks { contributionDays { date contributionCount contributionLevel } }
       }
     }
   }
@@ -128,6 +128,10 @@ def resolve_language_color(name, official_color):
 
 
 def collect_contribution_history(now):
+    # GitHub labels days by calendar date. Include the owner's day after IST midnight.
+    local_day = now.astimezone(dt.timezone(dt.timedelta(hours=5, minutes=30))).date()
+    now = dt.datetime.combine(local_day, dt.time(23, 59, 59), tzinfo=dt.timezone.utc)
+    levels = {}
     first_year = now.year
     year_start = dt.datetime(first_year, 1, 1, tzinfo=dt.timezone.utc)
     first_response = gql(
@@ -172,6 +176,9 @@ def collect_contribution_history(now):
                     if date in daily_counts and daily_counts[date] != count:
                         raise RuntimeError("Conflicting GitHub contribution count for " + date)
                     daily_counts[date] = count
+                    levels[date] = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2,
+                                    "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}.get(
+                                        day.get("contributionLevel"), int(count > 0))
 
     if not daily_counts:
         raise RuntimeError("GitHub returned no contribution calendar days")
@@ -194,6 +201,11 @@ def collect_contribution_history(now):
         "contributionTypes": category_totals,
         "restrictedContributions": restricted_total,
         "observedOn": max(daily_counts),
+        "calendarThrough": today.isoformat(),
+        "contributions": [
+            {"date": date, "count": count, "level": levels[date]}
+            for date, count in sorted(daily_counts.items()) if count
+        ],
         "dateRange": [min(daily_counts), max(daily_counts)],
     }
 
