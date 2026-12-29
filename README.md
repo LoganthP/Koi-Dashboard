@@ -10,9 +10,9 @@
 <p align="center">
   <a href="https://loganthp.github.io/Koi-Dashboard/">
     <img
-      src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/main/koi/koi.gif"
+      src="https://raw.githubusercontent.com/LoganthP/Koi-Dashboard/466463ec143fec095660b56067cb1d0ea363840b/koi/koi.gif"
       width="320"
-      alt="Loganth's Animated GitHub Koi"
+      alt="Loganth’s circling GitHub koi — open the interactive aquarium"
     />
   </a>
 </p>
@@ -97,7 +97,7 @@ A daily GitHub Actions pipeline keeps the aquarium in sync with your public prof
 
 | File | What it is | Where it's used |
 | --- | --- | --- |
-| `koi/koi.gif` | The original, unmodified Asagi animation from Git Koi | Profile READMEs and the top of this page |
+| `koi/koi.gif` | Daily Asagi animation from Git Koi | Dashboard source. Both READMEs pin a verified circling version so daily pose changes cannot replace it |
 | `koi/koi-dashboard.gif` | The same frames, centered, with body scales recoloured by language | The interactive aquarium |
 
 <img src="assets/divider.svg" width="100%" alt="" />
