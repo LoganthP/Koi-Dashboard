@@ -1,23 +1,23 @@
 {
   "schemaVersion": 2,
   "username": "LoganthP",
-  "generatedAt": "2026-12-29T07:25:30.121070+00:00",
+  "generatedAt": "2026-12-30T06:50:59.763620+00:00",
   "source": "GitHub GraphQL public contribution calendar and public owned-repository language byte counts",
-  "lifetimeContributions": 1345,
-  "last365Contributions": 1287,
-  "last30Contributions": 322,
-  "last7Contributions": 99,
+  "lifetimeContributions": 1369,
+  "last365Contributions": 1309,
+  "last30Contributions": 342,
+  "last7Contributions": 119,
   "contributionTypes": {
-    "commits": 1259,
+    "commits": 1282,
     "issues": 1,
-    "pullRequests": 29,
+    "pullRequests": 30,
     "pullRequestReviews": 2,
     "repositories": 53,
     "other": 1
   },
   "restrictedContributions": 0,
-  "observedOn": "2026-12-29",
-  "calendarThrough": "2026-12-29",
+  "observedOn": "2026-12-30",
+  "calendarThrough": "2026-12-30",
   "contributions": [
     {
       "date": "2024-05-24",
@@ -1006,39 +1006,44 @@
     },
     {
       "date": "2026-12-29",
-      "count": 21,
+      "count": 30,
+      "level": 2
+    },
+    {
+      "date": "2026-12-30",
+      "count": 15,
       "level": 1
     }
   ],
   "dateRange": [
     "2024-01-01",
-    "2026-12-29"
+    "2026-12-30"
   ],
   "publicOwnedRepositories": 53,
   "forkedRepositories": 1,
   "archivedRepositories": 0,
-  "totalLanguageBytes": 25585815,
+  "totalLanguageBytes": 25859836,
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 12666893,
-      "fraction": 0.4950748295491076,
+      "bytes": 12924251,
+      "fraction": 0.499780857078908,
       "repositories": 36,
       "color": "#3178C6",
       "colorSource": "GitHub Linguist"
     },
     {
       "name": "Python",
-      "bytes": 5912959,
-      "fraction": 0.23110301547947565,
+      "bytes": 5928686,
+      "fraction": 0.22926232014773798,
       "repositories": 26,
       "color": "#3572A5",
       "colorSource": "GitHub Linguist"
     },
     {
       "name": "JavaScript",
-      "bytes": 2316957,
-      "fraction": 0.09055631020547909,
+      "bytes": 2317893,
+      "fraction": 0.08963293502712082,
       "repositories": 43,
       "color": "#F1E05A",
       "colorSource": "GitHub Linguist"
@@ -1046,7 +1051,7 @@
     {
       "name": "C#",
       "bytes": 1331160,
-      "fraction": 0.052027265889321876,
+      "fraction": 0.05147596450340984,
       "repositories": 1,
       "color": "#7355DD",
       "colorSource": "GitHub Linguist"
@@ -1054,7 +1059,7 @@
     {
       "name": "HTML",
       "bytes": 1281621,
-      "fraction": 0.05009107585589906,
+      "fraction": 0.0495602911016141,
       "repositories": 45,
       "color": "#E34C26",
       "colorSource": "GitHub Linguist"
@@ -1062,7 +1067,7 @@
     {
       "name": "Rust",
       "bytes": 1014577,
-      "fraction": 0.039653886342881785,
+      "fraction": 0.03923369815647709,
       "repositories": 4,
       "color": "#DEA584",
       "colorSource": "GitHub Linguist"
@@ -1070,7 +1075,7 @@
     {
       "name": "CSS",
       "bytes": 449498,
-      "fraction": 0.017568250219897236,
+      "fraction": 0.017382090126170948,
       "repositories": 46,
       "color": "#663399",
       "colorSource": "GitHub Linguist"
@@ -1078,7 +1083,7 @@
     {
       "name": "Go",
       "bytes": 406033,
-      "fraction": 0.015869457353615665,
+      "fraction": 0.015701298337700207,
       "repositories": 3,
       "color": "#00ADD8",
       "colorSource": "GitHub Linguist"
@@ -1086,7 +1091,7 @@
     {
       "name": "PowerShell",
       "bytes": 50177,
-      "fraction": 0.0019611257253286636,
+      "fraction": 0.0019403448652961295,
       "repositories": 10,
       "color": "#012456",
       "colorSource": "GitHub Linguist"
@@ -1094,7 +1099,7 @@
     {
       "name": "Shell",
       "bytes": 34354,
-      "fraction": 0.0013426971155697015,
+      "fraction": 0.001328469368483234,
       "repositories": 10,
       "color": "#89E051",
       "colorSource": "GitHub Linguist"
@@ -1102,7 +1107,7 @@
     {
       "name": "Jupyter Notebook",
       "bytes": 34200,
-      "fraction": 0.001336678155454497,
+      "fraction": 0.001322514187638313,
       "repositories": 2,
       "color": "#DA5B0B",
       "colorSource": "GitHub Linguist"
@@ -1110,7 +1115,7 @@
     {
       "name": "Dockerfile",
       "bytes": 22581,
-      "fraction": 0.0008825593400092982,
+      "fraction": 0.0008732073938906651,
       "repositories": 13,
       "color": "#384D54",
       "colorSource": "GitHub Linguist"
@@ -1118,7 +1123,7 @@
     {
       "name": "PLpgSQL",
       "bytes": 22575,
-      "fraction": 0.0008823248350697447,
+      "fraction": 0.0008729753738577461,
       "repositories": 3,
       "color": "#336790",
       "colorSource": "GitHub Linguist"
@@ -1126,7 +1131,7 @@
     {
       "name": "HCL",
       "bytes": 15857,
-      "fraction": 0.0006197574710830982,
+      "fraction": 0.0006131902769994365,
       "repositories": 1,
       "color": "#844FBA",
       "colorSource": "GitHub Linguist"
@@ -1134,7 +1139,7 @@
     {
       "name": "Nix",
       "bytes": 7198,
-      "fraction": 0.00028132775915092013,
+      "fraction": 0.0002783466994918297,
       "repositories": 4,
       "color": "#7E7EFF",
       "colorSource": "GitHub Linguist"
@@ -1142,7 +1147,7 @@
     {
       "name": "NSIS",
       "bytes": 5635,
-      "fraction": 0.0002202392223972541,
+      "fraction": 0.00021790548091642963,
       "repositories": 1,
       "color": "#45D99E",
       "colorSource": "stable generated fallback"
@@ -1150,7 +1155,7 @@
     {
       "name": "Batchfile",
       "bytes": 4847,
-      "fraction": 0.00018944090700257155,
+      "fraction": 0.00018743351659306735,
       "repositories": 4,
       "color": "#C1F12E",
       "colorSource": "GitHub Linguist"
@@ -1158,7 +1163,7 @@
     {
       "name": "Inno Setup",
       "bytes": 4432,
-      "fraction": 0.0001732209820167933,
+      "fraction": 0.0001713854643161697,
       "repositories": 1,
       "color": "#264B99",
       "colorSource": "GitHub Linguist"
@@ -1166,7 +1171,7 @@
     {
       "name": "HiveQL",
       "bytes": 2458,
-      "fraction": 9.606885690371793e-05,
+      "fraction": 9.505087348581793e-05,
       "repositories": 1,
       "color": "#DCE200",
       "colorSource": "GitHub Linguist"
@@ -1174,7 +1179,7 @@
     {
       "name": "Java",
       "bytes": 705,
-      "fraction": 2.755433039752691e-05,
+      "fraction": 2.7262353867982765e-05,
       "repositories": 1,
       "color": "#B07219",
       "colorSource": "GitHub Linguist"
@@ -1182,7 +1187,7 @@
     {
       "name": "Rich Text Format",
       "bytes": 595,
-      "fraction": 2.3255073172380868e-05,
+      "fraction": 2.3008653264467725e-05,
       "repositories": 1,
       "color": "#45D974",
       "colorSource": "stable generated fallback"
@@ -1190,13 +1195,13 @@
     {
       "name": "C",
       "bytes": 503,
-      "fraction": 1.9659330765895087e-05,
+      "fraction": 1.945101275970969e-05,
       "repositories": 1,
       "color": "#555555",
       "colorSource": "GitHub Linguist"
     }
   ],
-  "growth": 0.920818,
+  "growth": 0.923077,
   "stage": "Mature koi",
   "trackedLanguages": 22,
   "definition": "Every public repository owned by the account is included, including forks and archived repositories. Language shares use GitHub Linguist byte counts and are repository composition, not per-commit attribution. Contribution totals use GitHub's lifetime contribution calendar and its commit, issue, pull request, review and repository-creation categories. Private repository language data is not included."
